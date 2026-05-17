@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    @await Html.PartialAsync("_MetaPartial")
+    @await Html.PartialAsync("_CssPartial")
+</head>
+
+<body>
+    @await Html.PartialAsync("_HeaderPartial")
+
+    <div class="main-container">
+        <div class="main-box">
+            @RenderBody()
+        </div>
+    </div>
+    @await Html.PartialAsync("_FooterPartial")
+    @await Html.PartialAsync("_ScriptsPartial")
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,88 @@
+﻿@using UrlShortener.Models.Home
+@model HomeViewModel
+
+
+<h1 class="sub-header-size">Shorten your URL right here, right now!</h1>
+<p class="text-size">With this online-tool you can shorten your URLs, track analytics and customize your links</p>
+<div class="form-container little-text-size">
+
+    <form asp-controller="Urls" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <b><label asp-for="CreateUrl.OriginalUrl"></label></b><br>
+        <input class="input-style" asp-for="CreateUrl.OriginalUrl" />
+        <span asp-validation-for="CreateUrl.OriginalUrl"></span>
+
+        <br><br>
+
+        <b><label asp-for="CreateUrl.Alias"></label></b><br>
+        <input class="input-style" asp-for="CreateUrl.Alias" />
+        <span asp-validation-for="CreateUrl.Alias"></span>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+                <br><br>
+
+                <b><label asp-for="CreateUrl.ExpiresAt"></label></b><br>
+                <input class="input-style" asp-for="CreateUrl.ExpiresAt" type="datetime-local" />
+        }
+
+        <center>
+            <button class="submit-button little-text-size" type="submit">
+                Shorten link
+            </button>
+        </center>
+
+        @if (Model.LatestUrls.Any())
+        {
+            <h3>Latest shortened links</h3>
+
+            <div class="links-list">
+                @foreach (var url in Model.LatestUrls)
+                {
+                    var shortLink = $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
+                    var original = url.OriginalUrl;
+                    <div class="link-card">
+
+                        <div class="link-left">
+                            <a class="short-link"
+                               asp-controller="Urls"
+                               asp-action="RedirectToOriginal"
+                               asp-route-shortcut="@url.Shortcut">
+                                @shortLink
+                            </a>
+
+                            <div class="original-link">
+                                @original
+                            </div>
+                        </div>
+
+                        <div class="link-actions">
+
+                            <button class="icon-btn"
+                                    onclick="copyToClipboard('@shortLink')"
+                                    title="Copy">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+
+                            <a class="icon-btn"
+                               href="@shortLink"
+                               target="_blank"
+                               title="Open">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+
+                            <button class="icon-btn"
+                                    onclick="shareLink('@shortLink')"
+                                    title="Share">
+                                <i class="bi bi-share"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+                }
+            </div>
+        }
+    </form>
+</div>

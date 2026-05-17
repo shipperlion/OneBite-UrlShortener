@@ -1,0 +1,72 @@
+﻿@using UrlShortener.Models.Auth
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Log In";
+    Layout = "_AuthLayout";
+}
+
+<div class="menu-container" style="background-color: #eaeaea;">
+    <div class="menu-box menu-box-name">
+        <a asp-controller="Home" asp-action="Index">
+            <img src="~/img/logo.png" class="logo">
+        </a>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="login-box auth-card">
+
+        <h1 class="sub-header-size">Log In</h1>
+
+        <p class="text-size">
+            Don't have an account?
+            <a asp-controller="Auth" asp-action="Register">Sign Up</a>
+        </p>
+
+        <div class="form-container little-text-size">
+
+            <form asp-controller="Auth"
+                  asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <b><label asp-for="Email"></label></b><br>
+                <input class="input-style" asp-for="Email" />
+                <span asp-validation-for="Email"></span>
+
+                <br><br>
+
+                <b><label asp-for="Password"></label></b><br>
+                <input class="input-style"
+                       asp-for="Password"
+                       type="password" />
+                <span asp-validation-for="Password"></span>
+
+                <br><br>
+
+                <div>
+                    <input asp-for="RememberMe" />
+                    <label asp-for="RememberMe">Keep me logged in</label>
+                </div>
+
+                <br>
+
+                <div class="auth-spacer"></div>
+
+                <center>
+                    <button class="submit-button little-text-size"
+                            type="submit">
+                        Log In
+                    </button>
+                </center>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

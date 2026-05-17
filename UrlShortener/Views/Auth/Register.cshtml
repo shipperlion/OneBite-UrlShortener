@@ -1,0 +1,95 @@
+﻿@using UrlShortener.Models.Auth
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Sign Up";
+    Layout = "_AuthLayout";
+}
+
+
+<div class="menu-container" style="background-color: #eaeaea;">
+    <div class="menu-box menu-box-name logo">
+        <a asp-controller="Home" asp-action="Index">
+            <img src="~/img/logo.png" class="logo">
+        </a>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="login-box auth-card">
+
+        <h1 class="sub-header-size">Sign Up</h1>
+
+        <p class="text-size">
+            Already have an account?
+            <a asp-controller="Auth" asp-action="Login">Log In</a>
+        </p>
+
+        <div class="form-container little-text-size">
+
+            <form asp-controller="Auth"
+                  asp-action="Register"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <b><label asp-for="Email"></label></b><br>
+                <input class="input-style" asp-for="Email" />
+                <span asp-validation-for="Email"></span>
+
+                <br><br>
+
+                <b><label asp-for="Password"></label></b><br>
+                <input class="input-style"
+                       asp-for="Password"
+                       type="password" />
+                <span asp-validation-for="Password"></span>
+
+                <br><br>
+
+                <b><label asp-for="ConfirmPassword"></label></b><br>
+                <input class="input-style"
+                       asp-for="ConfirmPassword"
+                       type="password" />
+                <span asp-validation-for="ConfirmPassword"></span>
+
+                <br><br>
+
+                <div class="terms-container">
+                    <input asp-for="AcceptTerms" />
+
+                    <label asp-for="AcceptTerms">
+                        I agree to the
+                        <a asp-controller="Home" asp-action="Terms">
+                            Terms of Service
+                        </a>,
+                        <a asp-controller="Home" asp-action="Privacy">
+                            Privacy Policy
+                        </a>
+                        and
+                        <a asp-controller="Home" asp-action="Cookies">
+                            Use of Cookies
+                        </a>
+                    </label>
+                </div>
+
+                <span asp-validation-for="AcceptTerms"
+                      class="validation-message"></span>
+
+                <br>
+
+                <center>
+                    <button class="submit-button little-text-size"
+                            type="submit">
+                        Sign Up
+                    </button>
+                </center>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

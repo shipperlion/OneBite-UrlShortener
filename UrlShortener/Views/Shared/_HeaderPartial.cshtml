@@ -1,0 +1,57 @@
+﻿@inject IConfiguration config
+@using UrlShortener.Infrastructure.Configurations
+@{
+    AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
+}
+
+<div class="menu-container">
+    <div class="menu-box menu-box-name logo">
+        <a asp-area="" asp-controller="Home" asp-action="Index">
+            <img src="~/img/logo.png" class="logo">
+        </a>
+    </div>
+
+    <div class="menu-box menu-box-links text-size">
+        <span><a asp-area="" asp-controller="Plans" asp-action="Index" id="menu">Plans</a></span>
+
+        <span><a asp-area="" asp-controller="Features" asp-action="Index" id="menu">Features</a></span>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <span><a asp-controller="Profile" asp-action="History" id="menu">History</a></span>
+
+            <span><a asp-controller="Profile" asp-action="Index" id="menu">Profile</a></span>
+        }
+    </div>
+
+    <div class="menu-box menu-box-authorization">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form asp-controller="Auth"
+                  asp-action="Logout"
+                  method="post"
+                  style="display:inline;">
+                <button type="submit" id="log-out" class="menu-button">
+                    <p class="header-size authorization">Log out</p>
+                </button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Auth"
+               asp-action="Login">
+                <button type="button" id="log-in" class="menu-button">
+                    <p class="header-size authorization">Log in</p>
+                </button>
+            </a>
+
+            <a asp-controller="Auth"
+               asp-action="Register">
+                <button type="button" id="sign-up" class="menu-button">
+                    <p class="header-size authorization">Sign Up</p>
+                </button>
+            </a>
+        }
+
+    </div>
+</div>
