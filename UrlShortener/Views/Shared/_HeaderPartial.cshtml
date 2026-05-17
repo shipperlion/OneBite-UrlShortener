@@ -18,8 +18,6 @@
 
         @if (User.Identity?.IsAuthenticated == true)
         {
-            <span><a asp-controller="Profile" asp-action="History" id="menu">History</a></span>
-
             <span><a asp-controller="Profile" asp-action="Index" id="menu">Profile</a></span>
         }
     </div>

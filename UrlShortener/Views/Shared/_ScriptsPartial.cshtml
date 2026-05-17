@@ -1,18 +1,1 @@
-﻿<script>
-    function copyToClipboard(text) {
-        navigator.clipboard.writeText(text)
-            .then(() => alert("Copied!"));
-    }
-
-    function shareLink(url) {
-        if (navigator.share) {
-            navigator.share({
-                title: "Short link",
-                url: url
-            });
-        } else {
-            navigator.clipboard.writeText(url);
-            alert("Link copied!");
-        }
-    }
-</script>
+﻿<script src="~/js/link-actions.js" asp-append-version="true"></script>

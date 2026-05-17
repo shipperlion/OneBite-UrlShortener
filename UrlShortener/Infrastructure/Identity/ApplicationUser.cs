@@ -3,7 +3,6 @@ using UrlShortener.Domain.Entities;
 
 namespace UrlShortener.Infrastructure.Identity
 {
-    // TODO: write ef mapping for ApplicationUser
     public class ApplicationUser: IdentityUser
     {
         public const int MaxNameLength = 50;

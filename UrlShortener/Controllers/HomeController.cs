@@ -17,22 +17,27 @@ namespace UrlShortener.Controllers
 
         public async Task<IActionResult> Index()
         {
-            IEnumerable<ShortUrl> latestUrls = Enumerable.Empty<ShortUrl>();
+            var userId = User.Identity?.IsAuthenticated == true
+        ? User.FindFirstValue(ClaimTypes.NameIdentifier)
+        : null;
 
-            if (User.Identity?.IsAuthenticated == true)
+            var vm = new HomeViewModel();
+
+            if (userId is not null)
             {
-                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                vm.LatestUrls = await _dataManager.ShortUrls.GetLatestByUserAsync(userId, 5);
+                vm.LastCreatedLink = null;
+            }
+            else
+            {
+                vm.LatestUrls = Enumerable.Empty<ShortUrl>();
 
-                latestUrls = await _dataManager.ShortUrls
-                    .GetLatestByUserAsync(userId, 5);
+                vm.LastCreatedLink =
+                    TempData["CreatedShortLink"] as string
+                    ?? Request.Cookies["last_short_link"];
             }
 
-            var model = new HomeViewModel
-            {
-                LatestUrls = latestUrls
-            };
-
-            return View(model);
+            return View(vm);
         }
 
         public IActionResult Terms() => View();

@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    @await Html.PartialAsync("_MetaPartial")
+    @await Html.PartialAsync("_CssPartial")
+</head>
+<body>
+    @await Html.PartialAsync("_HeaderPartial")
+
+    <div class="profile-page">
+        <aside class="profile-sidebar">
+            <a asp-controller="Profile" asp-action="Index">Profile</a>
+            <a asp-controller="Profile" asp-action="History">History</a>
+            <a asp-controller="Profile" asp-action="Plan">Plan</a>
+            <a asp-controller="Profile" asp-action="Settings">Settings</a>
+        </aside>
+
+        <main class="profile-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    @await Html.PartialAsync("_FooterPartial")
+    @await Html.PartialAsync("_ScriptsPartial")
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

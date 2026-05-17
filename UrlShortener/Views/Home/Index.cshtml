@@ -1,88 +1,32 @@
-﻿@using UrlShortener.Models.Home
+﻿@using UrlShortener.Models.Urls
+@using UrlShortener.Models.Home
 @model HomeViewModel
 
+<partial name="~/Views/Shared/_CreateUrlFormPartial.cshtml" model="Model" />
 
-<h1 class="sub-header-size">Shorten your URL right here, right now!</h1>
-<p class="text-size">With this online-tool you can shorten your URLs, track analytics and customize your links</p>
-<div class="form-container little-text-size">
+@if (User.Identity?.IsAuthenticated != true &&
+     !string.IsNullOrWhiteSpace(Model.LastCreatedLink))
+{
+    <h3>Shortened link</h3>
 
-    <form asp-controller="Urls" asp-action="Create" method="post">
-        @Html.AntiForgeryToken()
+    <partial name="~/Views/Shared/_LinkCardPartial.cshtml"
+             model="new LinkCardViewModel { ShortLink = Model.LastCreatedLink! }" />
+}
 
-        <b><label asp-for="CreateUrl.OriginalUrl"></label></b><br>
-        <input class="input-style" asp-for="CreateUrl.OriginalUrl" />
-        <span asp-validation-for="CreateUrl.OriginalUrl"></span>
+@if (Model.LatestUrls.Any())
+{
+    <h3>Latest shortened links</h3>
 
-        <br><br>
+    <div class="links-list">
 
-        <b><label asp-for="CreateUrl.Alias"></label></b><br>
-        <input class="input-style" asp-for="CreateUrl.Alias" />
-        <span asp-validation-for="CreateUrl.Alias"></span>
-
-        @if (User.Identity?.IsAuthenticated == true)
+        @foreach (var url in Model.LatestUrls)
         {
-                <br><br>
+            var shortLink =
+            $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
 
-                <b><label asp-for="CreateUrl.ExpiresAt"></label></b><br>
-                <input class="input-style" asp-for="CreateUrl.ExpiresAt" type="datetime-local" />
+            <partial name="~/Views/Shared/_LinkCardPartial.cshtml"
+                     model="new LinkCardViewModel { ShortLink = shortLink, OriginalUrl = url.OriginalUrl }" />
         }
 
-        <center>
-            <button class="submit-button little-text-size" type="submit">
-                Shorten link
-            </button>
-        </center>
-
-        @if (Model.LatestUrls.Any())
-        {
-            <h3>Latest shortened links</h3>
-
-            <div class="links-list">
-                @foreach (var url in Model.LatestUrls)
-                {
-                    var shortLink = $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
-                    var original = url.OriginalUrl;
-                    <div class="link-card">
-
-                        <div class="link-left">
-                            <a class="short-link"
-                               asp-controller="Urls"
-                               asp-action="RedirectToOriginal"
-                               asp-route-shortcut="@url.Shortcut">
-                                @shortLink
-                            </a>
-
-                            <div class="original-link">
-                                @original
-                            </div>
-                        </div>
-
-                        <div class="link-actions">
-
-                            <button class="icon-btn"
-                                    onclick="copyToClipboard('@shortLink')"
-                                    title="Copy">
-                                <i class="bi bi-clipboard"></i>
-                            </button>
-
-                            <a class="icon-btn"
-                               href="@shortLink"
-                               target="_blank"
-                               title="Open">
-                                <i class="bi bi-box-arrow-up-right"></i>
-                            </a>
-
-                            <button class="icon-btn"
-                                    onclick="shareLink('@shortLink')"
-                                    title="Share">
-                                <i class="bi bi-share"></i>
-                            </button>
-
-                        </div>
-
-                    </div>
-                }
-            </div>
-        }
-    </form>
-</div>
+    </div>
+}

@@ -5,9 +5,11 @@ namespace UrlShortener.Models.Home
 {
     public class HomeViewModel
     {
-        public CreateShortUrlViewModel CreateUrl { get; set; } = new();
+        public ShortUrlViewModel CreateUrl { get; set; } = new();
 
         public IEnumerable<ShortUrl> LatestUrls { get; set; }
             = Enumerable.Empty<ShortUrl>();
+
+        public string? LastCreatedLink { get; set; }
     }
 }

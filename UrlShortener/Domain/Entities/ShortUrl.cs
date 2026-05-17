@@ -1,6 +1,7 @@
 ﻿using System.Text.RegularExpressions;
 using UrlShortener.Domain.Common;
 using UrlShortener.Infrastructure.Identity;
+using UrlShortener.Domain.Exceptions;
 
 namespace UrlShortener.Domain.Entities
 {
@@ -27,7 +28,6 @@ namespace UrlShortener.Domain.Entities
             string? userId = null,
             DateTime? expiresAt = null)
         {
-            ValidateOriginalUrl(originalUrl);
             ValidateShortcut(shortcut);
             ValidateExpiration(expiresAt);
 
@@ -76,36 +76,24 @@ namespace UrlShortener.Domain.Entities
             return ExpiresAt.HasValue && ExpiresAt.Value <= DateTime.UtcNow;
         }
 
-        private static void ValidateOriginalUrl(string url)
-        {
-            if (string.IsNullOrWhiteSpace(url))
-                throw new ArgumentException("URL cannot be empty.");
-
-            if (url.Length > MaxOriginalUrlLength)
-                throw new ArgumentException("URL is too long.");
-
-            if (!Uri.TryCreate(url, UriKind.Absolute, out _))
-                throw new ArgumentException("Invalid URL format.");
-        }
-
         private static void ValidateShortcut(string shortcut)
         {
             if (string.IsNullOrWhiteSpace(shortcut))
-                throw new ArgumentException("Shortcut cannot be empty.");
+                throw new InvalidShortcutException("Shortcut cannot be empty.");
 
-            if(shortcut.Length < MinShortcutLength ||
+            if (shortcut.Length < MinShortcutLength ||
                shortcut.Length > MaxShortcutLength)
-                throw new ArgumentException("Invalid shortcut length.");
+                throw new InvalidShortcutException("Invalid shortcut length.");
 
             if (!Regex.IsMatch(shortcut, @"^[a-zA-Z0-9_-]+$"))
-                throw new ArgumentException("Shortcut contains invalid characters.");
+                throw new InvalidShortcutException("Shortcut contains invalid characters.");
         }
 
         private static void ValidateExpiration(DateTime? expirationDate)
         {
             if (expirationDate.HasValue &&
                 expirationDate.Value <= DateTime.UtcNow)
-                throw new ArgumentException("Expiration must be in the future.");
+                throw new InvalidExpirationException("Expiration must be in the future.");
         }
     }
 }

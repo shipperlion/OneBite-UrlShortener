@@ -9,7 +9,9 @@ namespace UrlShortener.Models.Auth
         public string Email { get; set; } = null!;
 
         [Required(ErrorMessage = "Password is required")]
-        [MinLength(8, ErrorMessage = "Password must contain at least 8 characters")]
+        [RegularExpression(
+            @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$",
+            ErrorMessage = "Password must be at least 8 characters and contain uppercase, lowercase and a digit")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = null!;
 

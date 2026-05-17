@@ -289,7 +289,7 @@ a#footer:hover {
     }
 }
 
-/* =======================  History ======================= */
+/* =======================  Links ======================= */
 
 .links-list {
     margin-top: 20px;
@@ -307,7 +307,7 @@ a#footer:hover {
     border-radius: 10px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     gap: 12px;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .link-left {
@@ -373,6 +373,7 @@ a#footer:hover {
     color: white;
     cursor: pointer;
     transition: 0.2s;
+    position: relative;
 }
 
 .icon-btn:hover {
@@ -381,4 +382,102 @@ a#footer:hover {
 
 .icon-btn i {
     font-size: clamp(12px, 1.2vw, 16px);
+}
+
+.copy-tooltip {
+    position: absolute;
+    bottom: 110%;
+    right: 0;
+    background: #222;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 10000;
+}
+
+.copy-tooltip.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* =======================  Share ======================= */
+.share-wrapper {
+    position: relative;
+}
+
+.share-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 42px;
+    min-width: 140px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.18);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.share-menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.share-menu a,
+.share-menu button {
+        border: none;
+        background: white;
+        color: #10405c;
+        text-align: left;
+        padding: 10px 12px;
+        font-size: 14px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+.share-menu a:hover,
+.share-menu button:hover {
+    background: #f1f1f1;
+}     
+
+/* ======================= Profile ======================= */
+.profile-page {
+    display: flex;
+    min-height: 70vh;
+    padding: 40px 8%;
+    gap: 40px;
+    color: var(--dark-blue-font);
+}
+
+.profile-sidebar {
+    width: 220px;
+    background: var(--window-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+    .profile-sidebar a {
+        text-decoration: none;
+        color: var(--dark-blue-font);
+        font-weight: 700;
+        padding: 10px 12px;
+        border-radius: 8px;
+    }
+
+        .profile-sidebar a:hover {
+            background: #e2e2e2;
+        }
+
+.profile-content {
+    flex: 1;
+    background: var(--window-color);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.15);
 }

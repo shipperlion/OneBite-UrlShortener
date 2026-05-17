@@ -29,16 +29,20 @@ namespace UrlShortener.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
+            if (!string.IsNullOrWhiteSpace(model.Email))
+            {
+                var existingUser = await _userManager.FindByEmailAsync(model.Email);
+
+                if (existingUser != null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.Email),
+                        "This email is already taken");
+                }
+            }
+
             if (!ModelState.IsValid)
                 return View(model);
-
-            var existingUser = await _userManager.FindByEmailAsync(model.Email);
-
-            if (existingUser != null)
-            {
-                ModelState.AddModelError(nameof(model.Email), "This email is already taken");
-                return View(model);
-            }
 
             var user = new ApplicationUser
             {
@@ -51,19 +55,19 @@ namespace UrlShortener.Web.Controllers
             if (!result.Succeeded)
             {
                 foreach (var error in result.Errors)
-                    ModelState.AddModelError("", error.Description);
+                {
+                    if (error.Code.Contains("Password"))
+                        ModelState.AddModelError(nameof(model.Password), error.Description);
+                    else
+                        ModelState.AddModelError(nameof(model.Email), error.Description);
+                }
 
                 return View(model);
             }
 
-            if (result.Succeeded)
-            {
-                await _signInManager.SignInAsync(user, isPersistent: false);
+            await _signInManager.SignInAsync(user, false);
 
-                return RedirectToAction("Index", "Home");
-            }
-
-            return RedirectToAction(nameof(Login));
+            return RedirectToAction("Index", "Home");
         }
 
         [HttpGet]
@@ -87,9 +91,13 @@ namespace UrlShortener.Web.Controllers
 
             if (!result.Succeeded)
             {
-                ModelState.AddModelError("", "Invalid email or password");
+                ModelState.AddModelError(nameof(model.Email), " ");
+                ModelState.AddModelError(nameof(model.Password), "Invalid email or password");
+
                 return View(model);
             }
+
+            Response.Cookies.Delete("last_short_link");
 
             return RedirectToAction("Index", "Home");
         }

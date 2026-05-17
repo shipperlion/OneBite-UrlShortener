@@ -29,7 +29,8 @@
 
             <form asp-controller="Auth"
                   asp-action="Register"
-                  method="post">
+                  method="post"
+                  novalidate>
 
                 @Html.AntiForgeryToken()
 

@@ -1,0 +1,14 @@
+﻿@using UrlShortener.Domain.Entities
+@model IEnumerable<ShortUrl>
+
+@{
+    Layout = "_ProfileLayout";
+    ViewData["Title"] = "History";
+}
+
+<h2>URL History</h2>
+
+@foreach (var url in Model)
+{
+    <p>@url.Shortcut — @url.OriginalUrl</p>
+}

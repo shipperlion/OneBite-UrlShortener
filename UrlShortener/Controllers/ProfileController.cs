@@ -5,6 +5,7 @@ using UrlShortener.Domain.Interfaces;
 
 namespace UrlShortener.Controllers
 {
+    [Authorize]
     public class ProfileController : Controller
     {
         private readonly IDataManager _dataManager;
@@ -14,14 +15,28 @@ namespace UrlShortener.Controllers
             _dataManager = dataManager;
         }
 
-        [Authorize]
-        public async Task<IActionResult> History(int page = 1)
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> History()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             var urls = await _dataManager.ShortUrls.GetAllByUserAsync(userId!);
 
             return View(urls);
+        }
+
+        public IActionResult Plan()
+        {
+            return View();
+        }
+
+        public IActionResult Settings()
+        {
+            return View();
         }
     }
 }

@@ -8,8 +8,8 @@ namespace UrlShortener.Validation
         {
             if (value is null) return true;
 
-            if (value is DateTime dt)
-                return dt > DateTime.UtcNow;
+            if (value is DateTime date)
+                return date > DateTime.UtcNow;
 
             return false;
         }

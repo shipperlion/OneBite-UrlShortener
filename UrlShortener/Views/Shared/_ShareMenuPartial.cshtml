@@ -1,0 +1,35 @@
+﻿@model string
+
+@{
+    var encodedLink = System.Net.WebUtility.UrlEncode(Model);
+}
+
+<div class="share-wrapper">
+    <button type="button"
+            class="icon-btn"
+            onclick="toggleShareMenu(this)"
+            title="Share">
+        <i class="bi bi-share"></i>
+    </button>
+
+    <div class="share-menu">
+        <button type="button"
+                onclick="copyToClipboard('@Model', this)">
+            Copy link
+        </button>
+
+        <a href="https://t.me/share/url?url=@Model"
+           target="_blank">
+            Telegram
+        </a>
+
+        <a href="https://api.whatsapp.com/send?text=@Model"
+           target="_blank">
+            WhatsApp
+        </a>
+
+        <a href="mailto:?subject=Short link&body=@encodedLink">
+            Email
+        </a>
+    </div>
+</div>

@@ -3,7 +3,7 @@ using UrlShortener.Validation;
 
 namespace UrlShortener.Models.Urls
 {
-    public class CreateShortUrlViewModel
+    public class ShortUrlViewModel
     {
         [Required(ErrorMessage = "URL is required")]
         [Url(ErrorMessage = "Invalid URL format")]
@@ -11,8 +11,9 @@ namespace UrlShortener.Models.Urls
         public string OriginalUrl { get; set; } = null!;
 
         [Display(Name = "Alias (optional)")]
-        [MaxLength(20, ErrorMessage = "Alias is too long")]
-        [RegularExpression(@"^[a-zA-Z0-9_-]*$", ErrorMessage = "Invalid alias characters")]
+        [MaxLength(20, ErrorMessage = "Alias must contain at most 20 characters")]
+        [MinLength(4, ErrorMessage = "Alias must contain at least 4 characters")]
+        [RegularExpression(@"^[a-zA-Z0-9_-]*$", ErrorMessage = "Alias can only contain letters and numbers")]
         public string? Alias { get; set; }
 
         [Display(Name = "Expiration Date (optional)")]
