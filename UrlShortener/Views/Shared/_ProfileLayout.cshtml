@@ -8,7 +8,13 @@
     @await Html.PartialAsync("_HeaderPartial")
 
     <div class="profile-page">
-        <aside class="profile-sidebar">
+        <button type="button"
+                class="profile-menu-toggle"
+                onclick="toggleProfileMenu()">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <aside class="profile-sidebar" id="profileSidebar">
             <a asp-controller="Profile" asp-action="Index">Profile</a>
             <a asp-controller="Profile" asp-action="History">History</a>
             <a asp-controller="Profile" asp-action="Plan">Plan</a>

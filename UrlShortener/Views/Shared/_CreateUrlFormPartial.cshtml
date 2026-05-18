@@ -1,7 +1,9 @@
 ﻿@using UrlShortener.Models.Home
 @model HomeViewModel
 
-<form asp-controller="Urls" asp-action="Create" method="post">
+<h1 class="sub-header-size">Shorten your URL right here, right now!</h1>
+<p class="text-size">With this online-tool you can shorten your URLs, track analytics and customize your links</p>
+<form asp-controller="Urls" asp-action="Create" method="post" class="form-container">
     @Html.AntiForgeryToken()
 
     <b><label asp-for="CreateUrl.OriginalUrl"></label></b><br>

@@ -75,5 +75,24 @@ namespace UrlShortener.Infrastructure.Repositories
                 .Take(count)
                 .ToListAsync();
         }
+
+        public async Task<IEnumerable<ShortUrl>> GetByUserPagedAsync(
+            string userId,
+            int page,
+            int pageSize)
+        {
+            return await _context.ShortUrls
+                .Where(x => x.UserId == userId)
+                .OrderByDescending(x => x.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+        }
+
+        public async Task<int> CountByUserAsync(string userId)
+        {
+            return await _context.ShortUrls
+                .CountAsync(x => x.UserId == userId);
+        }
     }
 }

@@ -1,14 +1,61 @@
-﻿@using UrlShortener.Domain.Entities
-@model IEnumerable<ShortUrl>
+﻿@using UrlShortener.Models.Profile
+@using UrlShortener.Models.Urls
+@model HistoryViewModel
 
 @{
     Layout = "_ProfileLayout";
     ViewData["Title"] = "History";
 }
 
-<h2>URL History</h2>
+<h2>History of shortened URLs</h2>
 
-@foreach (var url in Model)
+@if (!Model.Urls.Any())
 {
-    <p>@url.Shortcut — @url.OriginalUrl</p>
+    <p>You have not created any links yet.</p>
+}
+else
+{
+    <div class="links-list">
+        @foreach (var url in Model.Urls)
+        {
+            var shortLink = $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
+
+            <partial name="~/Views/Shared/_LinkCardPartial.cshtml"
+                     model="new LinkCardViewModel
+                     {
+                         Id = url.Id,
+                         ShortLink = shortLink,
+                         OriginalUrl = url.OriginalUrl,
+                         CreatedAt = url.CreatedAt,
+                         IsActive = url.IsActive,
+                         ShowManageActions = true
+                     }" />
+        }
+    </div>
+
+    <div class="pagination">
+        @if (Model.HasPreviousPage)
+        {
+            <a class="pagination-btn"
+               asp-controller="Profile"
+               asp-action="History"
+               asp-route-page="@(Model.CurrentPage - 1)"
+               title="Previous page">
+                <i class="bi bi-chevron-left"></i>
+            </a>
+        }
+
+        <span>Page @Model.CurrentPage of @Model.TotalPages</span>
+
+        @if (Model.HasNextPage)
+        {
+            <a class="pagination-btn"
+               asp-controller="Profile"
+               asp-action="History"
+               asp-route-page="@(Model.CurrentPage + 1)"
+               title="Next page">
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        }
+    </div>
 }

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using UrlShortener.Domain.Interfaces;
+using UrlShortener.Models.Profile;
 
 namespace UrlShortener.Controllers
 {
@@ -20,13 +21,23 @@ namespace UrlShortener.Controllers
             return View();
         }
 
-        public async Task<IActionResult> History()
+        public async Task<IActionResult> History(int page = 1)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            const int pageSize = 5;
 
-            var urls = await _dataManager.ShortUrls.GetAllByUserAsync(userId!);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-            return View(urls);
+            var totalCount = await _dataManager.ShortUrls.CountByUserAsync(userId);
+            var urls = await _dataManager.ShortUrls.GetByUserPagedAsync(userId, page, pageSize);
+
+            var model = new HistoryViewModel
+            {
+                Urls = urls,
+                CurrentPage = page,
+                TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize)
+            };
+
+            return View(model);
         }
 
         public IActionResult Plan()

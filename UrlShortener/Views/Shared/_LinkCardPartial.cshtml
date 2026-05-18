@@ -11,6 +11,20 @@
         {
             <div class="original-link">@Model.OriginalUrl</div>
         }
+
+        @if (Model.CreatedAt.HasValue)
+        {
+            <div class="original-link">
+                Created: @Model.CreatedAt.Value.ToString("g")
+            </div>
+        }
+
+        @if (Model.IsActive.HasValue)
+        {
+            <div class="link-status @(Model.IsActive.Value ? "active" : "inactive")">
+                @(Model.IsActive.Value ? "Active" : "Inactive")
+            </div>
+        }
     </div>
 
     <div class="link-actions">
@@ -20,5 +34,22 @@
 
         <partial name="~/Views/Shared/_ShareMenuPartial.cshtml"
                  model="Model.ShortLink" />
+
+        @if (Model.ShowManageActions && Model.Id.HasValue && Model.IsActive == true)
+        {
+            <form asp-controller="Urls"
+                  asp-action="Deactivate"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  class="inline-form">
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="icon-btn"
+                        title="Deactivate">
+                    <i class="bi bi-slash-circle"></i>
+                </button>
+            </form>
+        }
     </div>
 </div>

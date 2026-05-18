@@ -147,7 +147,9 @@ namespace UrlShortener.Web.Controllers
             return View(model);
         }
 
+        [HttpPost]
         [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Deactivate(Guid id)
         {
             var url = await _dataManager.ShortUrls.GetByIdAsync(id);
@@ -162,10 +164,10 @@ namespace UrlShortener.Web.Controllers
 
             await _dataManager.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("History", "Profile");
         }
 
-        [HttpGet("{shortcut}")]
+        [HttpGet]
         public async Task<IActionResult> RedirectToOriginal(string shortcut)
         {
             var url = await _dataManager.ShortUrls.GetByShortcutAsync(shortcut);

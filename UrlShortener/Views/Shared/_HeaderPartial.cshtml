@@ -2,6 +2,11 @@
 @using UrlShortener.Infrastructure.Configurations
 @{
     AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    var isProfilePage = currentController == "Profile" && currentAction == "Index";
 }
 
 <div class="menu-container">
@@ -18,7 +23,14 @@
 
         @if (User.Identity?.IsAuthenticated == true)
         {
-            <span><a asp-controller="Profile" asp-action="Index" id="menu">Profile</a></span>
+            <span>
+                <a asp-controller="Profile"
+                   asp-action="Index"
+                   id="menu"
+                   class="@(isProfilePage ? "menu-active disabled-link" : "")">
+                    Profile
+                </a>
+            </span>
         }
     </div>
 

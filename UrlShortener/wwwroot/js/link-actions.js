@@ -37,3 +37,8 @@ document.addEventListener("click", function (event) {
             .forEach(x => x.classList.remove("show"));
     }
 });
+
+function toggleProfileMenu() {
+    const menu = document.getElementById("profileSidebar");
+    menu.classList.toggle("open");
+}

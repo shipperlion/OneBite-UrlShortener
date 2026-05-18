@@ -27,4 +27,4 @@ Thumbs.db
 secrets.json
 .env
 
-wwwroot/lib/
+wwwroot/lib/.
