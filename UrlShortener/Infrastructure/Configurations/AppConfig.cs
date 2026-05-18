@@ -3,6 +3,7 @@
     public class AppConfig
     {
         public DatabaseConfig Database { get; set; } = new();
+        public string ProjectName { get; set; } = "OneBite";
     }
 
     public class DatabaseConfig

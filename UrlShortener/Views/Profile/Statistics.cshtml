@@ -1,0 +1,80 @@
+﻿@using UrlShortener.Models.Profile
+@model UrlStatisticsViewModel
+
+@{
+    Layout = "_ProfileLayout";
+    ViewData["Title"] = "Statistics";
+
+    var originalUri = new Uri(Model.ShortUrl.OriginalUrl);
+    var faviconUrl = $"https://www.google.com/s2/favicons?domain={originalUri.Host}&sz=64";
+}
+
+<h2>Link Statistics</h2>
+
+<div class="stats-card">
+    <h3>@($"{Context.Request.Scheme}://{Context.Request.Host}/{Model.ShortUrl.Shortcut}")</h3>
+
+    <p>
+        <b>Original URL:</b>
+        <div class="stats-link-header">
+            <img src="@faviconUrl" class="site-favicon" />
+
+            <a href="@Model.ShortUrl.OriginalUrl" target="_blank">
+                @Model.ShortUrl.OriginalUrl
+            </a>
+        </div>
+    </p>
+
+    <p>
+        <b>Created: </b><span data-utc="@Model.ShortUrl.CreatedAt.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")"></span>
+    </p>
+
+    <p><b>Total clicks:</b> @Model.TotalClicks</p>
+
+    <p>
+        <b>Last clicked:</b>
+        @if (Model.LastClickedAt.HasValue)
+        {
+            <span data-utc="@Model.LastClickedAt.Value.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")"></span>
+        }
+        else
+        {
+            <span>Never</span>
+        }
+    </p>
+</div>
+
+<h3>Clicks by day</h3>
+
+@if (!Model.Clicks.Any())
+{
+    <p>No clicks yet.</p>
+}
+else
+{
+    <div class="chart-container">
+        <canvas id="clicksByDayChart"></canvas>
+    </div>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/statistics-chart.js" asp-append-version="true"></script>
+
+    @{
+        var clicksByDay = Model.Clicks
+            .GroupBy(x => x.ClickedAt.Date)
+            .OrderBy(x => x.Key)
+            .Select(g => new
+            {
+                date = g.Key.ToString("yyyy-MM-dd"),
+                count = g.Count()
+            })
+            .ToList();
+    }
+
+    <script>
+        const clicksByDay = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(clicksByDay));
+        renderClicksByDayChart("clicksByDayChart", clicksByDay);
+    </script>
+}

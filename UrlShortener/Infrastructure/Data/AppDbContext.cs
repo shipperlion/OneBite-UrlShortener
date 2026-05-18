@@ -7,9 +7,8 @@ namespace UrlShortener.Infrastructure.Data
 {
     public class AppDbContext: IdentityDbContext<ApplicationUser>
     {
-        // Do I need this new custom user or is default use fine?
-        // public DbSet<User> Users => Set<User>();
         public DbSet<ShortUrl> ShortUrls => Set<ShortUrl>();
+        public DbSet<UrlClick> UrlClicks { get; set; }
 
         public AppDbContext(
             DbContextOptions<AppDbContext> options)
@@ -49,6 +48,16 @@ namespace UrlShortener.Infrastructure.Data
                     .WithMany(x => x.ShortUrls)
                     .HasForeignKey(x => x.UserId)
                     .IsRequired(false);
+            });
+
+            modelBuilder.Entity<UrlClick>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasOne(x => x.ShortUrl)
+                    .WithMany()
+                    .HasForeignKey(x => x.ShortUrlId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

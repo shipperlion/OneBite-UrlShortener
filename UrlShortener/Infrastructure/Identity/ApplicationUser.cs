@@ -5,19 +5,25 @@ namespace UrlShortener.Infrastructure.Identity
 {
     public class ApplicationUser: IdentityUser
     {
-        public const int MaxNameLength = 50;
-        public string? FirstName { get; private set; }
-        public string? LastName { get; private set; }
-
-
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
         public bool IsDeleted { get; private set; }
-
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+        public string TimeZone { get; set; } = "UTC";
         public ICollection<ShortUrl> ShortUrls { get; set; } 
             = new List<ShortUrl>();
 
         public void Delete()
         {
             IsDeleted = true;
+        }
+
+        public void UpdateProfile(string? firstName, string? lastName)
+        {
+            FirstName = firstName;
+            LastName = lastName;
+            UpdatedAt = DateTime.UtcNow;
         }
     }
 }

@@ -7,24 +7,27 @@
 <body>
     @await Html.PartialAsync("_HeaderPartial")
 
-    <div class="profile-page">
-        <button type="button"
-                class="profile-menu-toggle"
-                onclick="toggleProfileMenu()">
-            <i class="bi bi-list"></i>
-        </button>
+    <main class="profile-main">
+        <div class="profile-page">
+            <button type="button"
+                    class="profile-menu-toggle"
+                    onclick="toggleProfileMenu()">
+                <i class="bi bi-list"></i>
+            </button>
 
-        <aside class="profile-sidebar" id="profileSidebar">
-            <a asp-controller="Profile" asp-action="Index">Profile</a>
-            <a asp-controller="Profile" asp-action="History">History</a>
-            <a asp-controller="Profile" asp-action="Plan">Plan</a>
-            <a asp-controller="Profile" asp-action="Settings">Settings</a>
-        </aside>
+            <aside class="profile-sidebar" id="profileSidebar">
+                <a asp-controller="Profile" asp-action="Index">Profile</a>
+                <a asp-controller="Profile" asp-action="History">History</a>
+                <a asp-controller="Profile" asp-action="Plan">Plan</a>
+                <a asp-controller="Profile" asp-action="Settings">Settings</a>
+                <a asp-controller="Profile" asp-action="Security">Security</a>
+            </aside>
 
-        <main class="profile-content">
-            @RenderBody()
-        </main>
-    </div>
+            <main class="profile-content">
+                @RenderBody()
+            </main>
+        </div>
+    </main>
 
     @await Html.PartialAsync("_FooterPartial")
     @await Html.PartialAsync("_ScriptsPartial")

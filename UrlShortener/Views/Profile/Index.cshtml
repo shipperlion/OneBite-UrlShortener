@@ -1,8 +1,46 @@
-﻿@{
+﻿@using UrlShortener.Models.Profile
+@model ProfileViewModel
+
+@{
     Layout = "_ProfileLayout";
     ViewData["Title"] = "Profile";
 }
 
-<h2>My Profile</h2>
+<h2>Personal information</h2>
 
-<p><b>Email:</b> @User.Identity?.Name</p>
+<form asp-controller="Profile"
+      asp-action="Index"
+      method="post"
+      class="profile-card">
+    @Html.AntiForgeryToken()
+
+    <div class="profile-form-group">
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" class="input-style" />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+
+    <div class="profile-form-group">
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" class="input-style" />
+        <span asp-validation-for="LastName"></span>
+    </div>
+
+    <div class="profile-info-row">
+        <b>Email</b>
+        <span>@Model.Email</span>
+    </div>
+
+    <div class="profile-info-row">
+        <b>Member since</b>
+        <span>@Model.CreatedAt.ToString("dd.MM.yyyy")</span>
+    </div>
+
+    <button type="submit" class="submit-button">
+        Save changes
+    </button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,14 +1,11 @@
 ﻿@inject IConfiguration config
-@using UrlShortener.Infrastructure.Configurations
-@{
-    AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
-}
+
 <link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">
 <link rel="shortcut icon" href="~/img/logo.ico">
 
-<title>ShortUrl</title>
-@*AppConfig changed, now there is no Shortener*@
-@*<title>@(ViewBag.Title ?? appConfig?.Shortener.ShortenerName)</title>*@
+<title>
+    @Configuration["Project:ProjectName"]
+</title>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

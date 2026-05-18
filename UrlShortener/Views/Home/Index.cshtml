@@ -5,12 +5,19 @@
 <partial name="~/Views/Shared/_CreateUrlFormPartial.cshtml" model="Model" />
 
 @if (User.Identity?.IsAuthenticated != true &&
-     !string.IsNullOrWhiteSpace(Model.LastCreatedLink))
+     Model.LastCreatedUrl is not null)
 {
+    var shortUrl =
+        $"{Context.Request.Scheme}://{Context.Request.Host}/{Model.LastCreatedUrl.Shortcut}";
+
     <h3>Shortened link</h3>
 
-    <partial name="~/Views/Shared/_LinkCardPartial.cshtml"
-             model="new LinkCardViewModel { ShortLink = Model.LastCreatedLink! }" />
+    <partial name="~/Views/Shared/_UrlCardPartial.cshtml"
+             model="new UrlCardViewModel
+             {
+                 ShortUrl = shortUrl,
+                 OriginalUrl = Model.LastCreatedUrl.OriginalUrl
+             }" />
 }
 
 @if (Model.LatestUrls.Any())
@@ -21,11 +28,11 @@
 
         @foreach (var url in Model.LatestUrls)
         {
-            var shortLink =
+            var shortUrl =
             $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
 
-            <partial name="~/Views/Shared/_LinkCardPartial.cshtml"
-                     model="new LinkCardViewModel { ShortLink = shortLink, OriginalUrl = url.OriginalUrl }" />
+            <partial name="~/Views/Shared/_UrlCardPartial.cshtml"
+                     model="new UrlCardViewModel { ShortUrl = shortUrl, OriginalUrl = url.OriginalUrl }" />
         }
 
     </div>

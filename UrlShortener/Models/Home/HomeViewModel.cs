@@ -10,6 +10,6 @@ namespace UrlShortener.Models.Home
         public IEnumerable<ShortUrl> LatestUrls { get; set; }
             = Enumerable.Empty<ShortUrl>();
 
-        public string? LastCreatedLink { get; set; }
+        public ShortUrl? LastCreatedUrl { get; set; }
     }
 }

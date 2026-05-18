@@ -40,5 +40,13 @@ document.addEventListener("click", function (event) {
 
 function toggleProfileMenu() {
     const menu = document.getElementById("profileSidebar");
+    const button = document.querySelector(".profile-menu-toggle");
+
     menu.classList.toggle("open");
+
+    if (menu.classList.contains("open")) {
+        button.style.left = "260px";
+    } else {
+        button.style.left = "20px";
+    }
 }

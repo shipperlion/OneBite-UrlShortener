@@ -1,0 +1,54 @@
+﻿@using UrlShortener.Models.Profile
+@model ChangePasswordViewModel
+
+@{
+    Layout = "_ProfileLayout";
+    ViewData["Title"] = "Security";
+}
+
+<h2>Change password</h2>
+
+@if (TempData["PasswordChanged"] is not null)
+{
+    <div class="success-message">
+        Password successfully changed.
+    </div>
+}
+
+<form asp-controller="Profile"
+      asp-action="Security"
+      method="post"
+      class="profile-card">
+
+    @Html.AntiForgeryToken()
+
+    <div class="profile-form-group">
+        <label asp-for="CurrentPassword"></label>
+        <input asp-for="CurrentPassword"
+               class="input-style" />
+        <span asp-validation-for="CurrentPassword"></span>
+    </div>
+
+    <div class="profile-form-group">
+        <label asp-for="NewPassword"></label>
+        <input asp-for="NewPassword"
+               class="input-style" />
+        <span asp-validation-for="NewPassword"></span>
+    </div>
+
+    <div class="profile-form-group">
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword"
+               class="input-style" />
+        <span asp-validation-for="ConfirmPassword"></span>
+    </div>
+
+    <button type="submit"
+            class="submit-button">
+        Change password
+    </button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

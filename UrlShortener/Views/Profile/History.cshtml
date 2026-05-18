@@ -18,13 +18,13 @@ else
     <div class="links-list">
         @foreach (var url in Model.Urls)
         {
-            var shortLink = $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
+            var shortUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
 
-            <partial name="~/Views/Shared/_LinkCardPartial.cshtml"
-                     model="new LinkCardViewModel
+            <partial name="~/Views/Shared/_UrlCardPartial.cshtml"
+                     model="new UrlCardViewModel
                      {
                          Id = url.Id,
-                         ShortLink = shortLink,
+                         ShortUrl = shortUrl,
                          OriginalUrl = url.OriginalUrl,
                          CreatedAt = url.CreatedAt,
                          IsActive = url.IsActive,

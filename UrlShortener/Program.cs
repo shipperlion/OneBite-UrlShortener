@@ -16,15 +16,6 @@ namespace UrlShortener
         {
             WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-            // Old config style
-            //IConfigurationBuilder configBuilder = new ConfigurationBuilder()
-            //    .SetBasePath(builder.Environment.ContentRootPath)
-            //    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-            //    .AddEnvironmentVariables();
-
-            //IConfiguration configuration = configBuilder.Build();
-            //AppConfig config = configuration.GetSection("Project").Get<AppConfig>()!;
-
             AppConfig appConfig = new AppConfig();
             builder.Configuration.GetSection("Project").Bind(appConfig);
 
@@ -58,9 +49,10 @@ namespace UrlShortener
                 options.SlidingExpiration = true;
             });
 
-            builder.Services.AddTransient<IShortUrlRepository, ShortUrlRepository>();
-            builder.Services.AddTransient<IDataManager, DataManager>();
-            builder.Services.AddTransient<IShortcutGeneratorService, ShortcutGeneratorService>();
+            builder.Services.AddScoped<IShortUrlRepository, ShortUrlRepository>();
+            builder.Services.AddScoped<IUrlClickRepository, UrlClickRepository>();
+            builder.Services.AddScoped<IDataManager, DataManager>();
+            builder.Services.AddScoped<IShortcutGeneratorService, ShortcutGeneratorService>();
 
             builder.Services.AddControllersWithViews();
 

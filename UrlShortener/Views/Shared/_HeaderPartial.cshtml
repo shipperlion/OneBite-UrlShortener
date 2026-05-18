@@ -1,8 +1,6 @@
 ﻿@inject IConfiguration config
 @using UrlShortener.Infrastructure.Configurations
 @{
-    AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
-
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 

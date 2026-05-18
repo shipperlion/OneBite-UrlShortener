@@ -19,6 +19,8 @@ namespace UrlShortener.Domain.Entities
 
         public string? UserId { get; private set; }
         public ApplicationUser? User { get; private set; }
+        public int ClickCount { get; private set; }
+        public DateTime? LastClickedAt { get; private set; }
 
         private ShortUrl() { }
 
@@ -94,6 +96,13 @@ namespace UrlShortener.Domain.Entities
             if (expirationDate.HasValue &&
                 expirationDate.Value <= DateTime.UtcNow)
                 throw new InvalidExpirationException("Expiration must be in the future.");
+        }
+
+        public void RegisterClick()
+        {
+            ClickCount++;
+            LastClickedAt = DateTime.UtcNow;
+            UpdateTimestamp();
         }
     }
 }

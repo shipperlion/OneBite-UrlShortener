@@ -8,6 +8,8 @@
     --white-opacity: #ffffffb7;
     --login-hover: #24638c;
     --signup-hover: #1d5879;
+    --orange: #d99032;
+    --orange-hover: #b0641e;
 }
 
 body {
@@ -92,9 +94,9 @@ body {
 }
 
 .logo {
-    max-height: 90px;
-    height: 9vw;
-    min-height: 50px;
+    max-height: 70px;
+    height: 7vw;
+    min-height: 40px;
 }
 
 .authorization {
@@ -103,14 +105,14 @@ body {
 
 button#log-in {
     color: var(--white-font);
-    background-color: var(--blue);
+    background-color: var(--orange);
     transition: color .2s ease-in-out;
     transition: background-color .2s ease-in-out;
 }
 
 button#log-in:hover {
     color: var(--white-opacity);
-    background-color: var(--login-hover);
+    background-color: var(--orange-hover);
 }
 
 button#sign-up {
@@ -320,7 +322,7 @@ a#footer:hover {
     border-radius: 10px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     gap: 12px;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .link-left {
@@ -470,7 +472,7 @@ a#footer:hover {
 /* ======================= Profile ======================= */
 .profile-page {
     width: 100%;
-    min-height: 70vh;
+    min-height: calc(100vh - 190px);
     padding: 0;
     display: flex;
     color: var(--dark-blue-font);
@@ -505,6 +507,32 @@ a#footer:hover {
     overflow-x: hidden;
 }
 
+.profile-card {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    max-width: 700px;
+}
+
+.profile-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.profile-info-row:last-child {
+    border-bottom: none;
+}
+
+.profile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
 /* ======================= Pagination ======================= */
 
 .pagination {
@@ -538,17 +566,45 @@ a#footer:hover {
     display: inline;
 }
 
-.link-status {
+.url-meta {
+    margin-top: 4px;
+}
+
+.url-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
-.link-status.active {
-    color: #2e7d32;
+.active-status {
+    background: #dff5e3;
+    color: #1f7a35;
 }
 
-.link-status.inactive {
-    color: #c62828;
+.inactive-status {
+    background: #f8d7da;
+    color: #a12632;
+}
+
+.link-main-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.link-favicon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.link-main-row .short-link {
+    min-width: 0;
+    flex: 1;
 }
 
 /* ======================= Profile toggle sidebar ======================= */
@@ -558,23 +614,110 @@ a#footer:hover {
 }
 
 @media (max-width: 700px) {
-    .profile-menu-toggle {
-        display: block;
-        margin: 15px;
-        width: 40px;
-        height: 40px;
+    .profile-page {
+        position: relative;
+    }
 
+    .profile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 95px;
+        z-index: 10001;
+        width: 42px;
+        height: 42px;
         border: none;
-        border-radius: 8px;
-        background: var(--blue);
+        border-radius: 10px;
+        background: var(--orange);
         color: white;
+        cursor: pointer;
+        left: 5px;
+        transition: left 0.25s ease;
+    }
+
+    .profile-sidebar.open ~ .profile-content .profile-menu-toggle {
+        left: 260px;
+    }
+
+
+
+    .profile-menu-toggle:hover {
+        background: var(--orange-hover)
     }
 
     .profile-sidebar {
-        display: none;
+        position: fixed;
+        top: 70px;
+        left: -280px;
+        width: 240px;
+        height: calc(100vh - 70px);
+        z-index: 10000;
+        transition: left 0.25s ease;
+        display: flex;
     }
 
     .profile-sidebar.open {
-        display: flex;
+        left: 0;
     }
+
+    .profile-content {
+        width: 100%;
+        padding: 70px 5% 40px;
+    }
+}
+
+/* ======================= Statistics ======================= */
+.stats-card {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    margin-bottom: 25px;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.stats-table td {
+    word-break: break-all;
+}
+
+.stats-link-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-favicon {
+    width: 24px;
+    height: 24px;
+}
+
+.chart-container {
+    width: 100%;
+    max-width: 700px;
+    height: 320px;
+    margin-top: 20px;
+}
+
+/* ======================= Security ======================= */
+
+.success-message {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #dff5e3;
+    color: #1f7a35;
+    font-weight: 600;
 }

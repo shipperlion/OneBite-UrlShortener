@@ -1,0 +1,21 @@
+﻿@using UrlShortener.Infrastructure.Identity
+@model ApplicationUser
+
+@{
+    Layout = "_ProfileLayout";
+    ViewData["Title"] = "Settings";
+}
+
+<h2>Preferences</h2>
+
+<div class="profile-card">
+    <div class="profile-info-row">
+        <b>Timezone</b>
+        <span>@Model.TimeZone</span>
+    </div>
+
+    <div class="profile-info-row">
+        <b>Language</b>
+        <span>English</span>
+    </div>
+</div>

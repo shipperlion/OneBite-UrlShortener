@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using UrlShortener.Domain.Interfaces;
 using UrlShortener.Models.Profile;
+using Microsoft.AspNetCore.Identity;
+using UrlShortener.Infrastructure.Identity;
 
 namespace UrlShortener.Controllers
 {
@@ -10,20 +12,80 @@ namespace UrlShortener.Controllers
     public class ProfileController : Controller
     {
         private readonly IDataManager _dataManager;
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
 
-        public ProfileController(IDataManager dataManager)
+        public ProfileController(
+            IDataManager dataManager,
+            UserManager<ApplicationUser> userManager,
+            SignInManager<ApplicationUser> signInManager)
         {
             _dataManager = dataManager;
+            _userManager = userManager;
+            _signInManager = signInManager;
         }
 
-        public IActionResult Index()
+        [HttpGet]
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user is null)
+                return Challenge();
+
+            var model = new ProfileViewModel
+            {
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Email = user.Email ?? "",
+                CreatedAt = user.CreatedAt
+            };
+
+            return View(model);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Index(ProfileViewModel model)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user is null)
+                return Challenge();
+
+            model.Email = user.Email ?? "";
+            model.CreatedAt = user.CreatedAt;
+
+            if (!ModelState.IsValid)
+                return View(model);
+
+            Console.WriteLine($"POST FirstName: {model.FirstName}");
+            Console.WriteLine($"POST LastName: {model.LastName}");
+
+            user.UpdateProfile(
+                model.FirstName?.Trim(),
+                model.LastName?.Trim());
+
+            Console.WriteLine($"USER FirstName: {user.FirstName}");
+            Console.WriteLine($"USER LastName: {user.LastName}");
+
+            var result = await _userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError("", error.Description);
+
+                return View(model);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
 
         public async Task<IActionResult> History(int page = 1)
         {
-            const int pageSize = 5;
+            const int pageSize = 10;
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -45,9 +107,93 @@ namespace UrlShortener.Controllers
             return View();
         }
 
-        public IActionResult Settings()
+        public async Task<IActionResult> Settings()
         {
-            return View();
+            var user = await _userManager.GetUserAsync(User);
+
+            return View(user);
+        }
+
+        public async Task<IActionResult> Statistics(Guid id, DateTime? date)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var shortUrl = await _dataManager.ShortUrls.GetByIdAsync(id);
+
+            if (shortUrl is null)
+                return NotFound();
+
+            if (shortUrl.UserId != userId)
+                return Forbid();
+
+            var clicks = await _dataManager.LinkClicks.GetByShortUrlAsync(id);
+
+            if (date.HasValue)
+            {
+                clicks = clicks
+                    .Where(x => x.ClickedAt.Date == date.Value.Date)
+                    .ToList();
+            }
+
+            var model = new UrlStatisticsViewModel
+            {
+                ShortUrl = shortUrl,
+                Clicks = clicks,
+                SelectedDate = date
+            };
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public IActionResult Security()
+        {
+            return View(new ChangePasswordViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Security(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user is null)
+                return Challenge();
+
+            var result = await _userManager.ChangePasswordAsync(
+                user,
+                model.CurrentPassword,
+                model.NewPassword);
+
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    if (error.Code == "PasswordMismatch")
+                    {
+                        ModelState.AddModelError(
+                            nameof(model.CurrentPassword),
+                            "Current password is incorrect");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(
+                            nameof(model.NewPassword),
+                            error.Description);
+                    }
+                }
+
+                return View(model);
+            }
+
+            await _signInManager.RefreshSignInAsync(user);
+
+            TempData["PasswordChanged"] = true;
+
+            return RedirectToAction(nameof(Security));
         }
     }
 }

@@ -78,17 +78,18 @@ namespace UrlShortener.Web.Controllers
                     await _dataManager.ShortUrls.AddAsync(shortUrl);
                     await _dataManager.SaveChangesAsync();
 
-                    var createdLink = $"{Request.Scheme}://{Request.Host}/{shortcut}";
-                    TempData["CreatedShortLink"] = createdLink;
+                    TempData["LastCreatedShortUrlId"] = shortUrl.Id.ToString();
 
                     if (userId is null)
                     {
                         Response.Cookies.Append(
-                            "last_short_link",
-                            createdLink,
+                            "last_short_link_id",
+                            shortUrl.Id.ToString(),
                             new CookieOptions
                             {
-                                Expires = DateTimeOffset.UtcNow.AddDays(1)
+                                Expires = DateTimeOffset.UtcNow.AddDays(3),
+                                HttpOnly = true,
+                                IsEssential = true
                             });
                     }
 
@@ -174,6 +175,13 @@ namespace UrlShortener.Web.Controllers
 
             if (url == null || !url.IsActive || url.IsExpired())
                 return NotFound();
+
+            url.RegisterClick();
+
+            var click = new UrlClick(url.Id);
+
+            await _dataManager.LinkClicks.AddAsync(click);
+            await _dataManager.SaveChangesAsync();
 
             return Redirect(url.OriginalUrl);
         }

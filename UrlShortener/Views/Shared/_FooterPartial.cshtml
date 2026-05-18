@@ -1,21 +1,30 @@
 ﻿@inject IConfiguration config
-@using UrlShortener.Infrastructure.Configurations
-@{
-    AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
-}
 
 <div class="footer-container">
     <div class="footer-box footer-box-links">
-        <span><a id="footer" href="faq.html">FAQ</a></span>
-        <span><a id="footer" href="contact.html">Contact Us</a></span>
-        <span><a id="footer" href="tos.html">Terms of Service</a></span>
-        <span><a id="footer" href="privacy.html">Privacy Policy</a></span>
-        <span><a id="footer" href="cookies.html">Use of Cookies</a></span>
+        <span>
+            <a id="footer" asp-controller="Home" asp-action="FAQ">FAQ</a>
+        </span>
+
+        <span>
+            <a id="footer" asp-controller="Home" asp-action="Contact">Contact Us</a>
+        </span>
+
+        <span>
+            <a id="footer" asp-controller="Home" asp-action="Terms">Terms of Service</a>
+        </span>
+
+        <span>
+            <a id="footer" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+        </span>
+
+        <span>
+            <a id="footer" asp-controller="Home" asp-action="Cookies">Use of Cookies</a>
+        </span>
     </div>
 
     <div class="footer-box rights">
-        @*AppConfig changed, now there is no Shortener*@
-        @@ 2026 @*@appConfig?.Shortener.ShortenerName*@ShortUrl<br>
+        @@ 2026 @Configuration["Project:ProjectName"]<br>
         All Rights Not Reserved
     </div>
 </div>

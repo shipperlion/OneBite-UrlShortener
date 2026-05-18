@@ -1,0 +1,73 @@
+﻿@using UrlShortener.Models.Urls
+@model UrlCardViewModel
+
+<div class="link-card">
+    <div class="link-left">
+        <div class="link-main-row">
+            @if (!string.IsNullOrWhiteSpace(Model.FaviconUrl))
+            {
+                <img src="@Model.FaviconUrl"
+                     class="link-favicon"
+                     alt="Site icon" />
+            }
+
+            <a class="short-link"
+               href="@Model.ShortUrl"
+               target="_blank">
+                @Model.ShortUrl
+            </a>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.OriginalUrl))
+        {
+            <div class="original-link">
+                @Model.OriginalUrl
+            </div>
+        }
+        @if (Model.ShowManageActions)
+        {
+            <div class="url-meta">
+                <span class="url-status @(Model.IsActive ? "active-status" : "inactive-status")">
+                    @(Model.IsActive ? "Active" : "Inactive")
+                </span>
+            </div>
+        }
+    </div>
+
+    <div class="link-actions">
+        <a class="icon-btn" href="@Model.ShortUrl" target="_blank" title="Open">
+            <i class="bi bi-box-arrow-up-right"></i>
+        </a>
+
+        <partial name="~/Views/Shared/_ShareMenuPartial.cshtml"
+                 model="Model.ShortUrl" />
+
+        @if (Model.ShowManageActions && Model.Id.HasValue)
+        {
+            <a class="icon-btn"
+               asp-controller="Profile"
+               asp-action="Statistics"
+               asp-route-id="@Model.Id"
+               title="Statistics">
+                <i class="bi bi-bar-chart"></i>
+            </a>
+        }
+
+        @if (Model.ShowManageActions && Model.Id.HasValue && Model.IsActive == true)
+        {
+            <form asp-controller="Urls"
+                  asp-action="Deactivate"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  class="inline-form">
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="icon-btn"
+                        title="Deactivate">
+                    <i class="bi bi-slash-circle"></i>
+                </button>
+            </form>
+        }
+    </div>
+</div>

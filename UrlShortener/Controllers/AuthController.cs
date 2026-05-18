@@ -47,7 +47,9 @@ namespace UrlShortener.Web.Controllers
             var user = new ApplicationUser
             {
                 UserName = model.Email,
-                Email = model.Email
+                Email = model.Email,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
             };
 
             var result = await _userManager.CreateAsync(user, model.Password);
@@ -97,7 +99,7 @@ namespace UrlShortener.Web.Controllers
                 return View(model);
             }
 
-            Response.Cookies.Delete("last_short_link");
+            Response.Cookies.Delete("last_short_link_id");
 
             return RedirectToAction("Index", "Home");
         }
