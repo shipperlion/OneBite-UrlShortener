@@ -59,15 +59,9 @@ namespace UrlShortener.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            Console.WriteLine($"POST FirstName: {model.FirstName}");
-            Console.WriteLine($"POST LastName: {model.LastName}");
-
             user.UpdateProfile(
                 model.FirstName?.Trim(),
                 model.LastName?.Trim());
-
-            Console.WriteLine($"USER FirstName: {user.FirstName}");
-            Console.WriteLine($"USER LastName: {user.LastName}");
 
             var result = await _userManager.UpdateAsync(user);
 

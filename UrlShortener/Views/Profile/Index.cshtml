@@ -16,13 +16,17 @@
 
     <div class="profile-form-group">
         <label asp-for="FirstName"></label>
-        <input asp-for="FirstName" class="input-style" />
+        <input asp-for="FirstName"
+            class="input-style"
+            placeholder="Not specified" />
         <span asp-validation-for="FirstName"></span>
     </div>
 
     <div class="profile-form-group">
         <label asp-for="LastName"></label>
-        <input asp-for="LastName" class="input-style" />
+        <input asp-for="LastName"
+            class="input-style"
+            placeholder="Not specified" />
         <span asp-validation-for="LastName"></span>
     </div>
 
