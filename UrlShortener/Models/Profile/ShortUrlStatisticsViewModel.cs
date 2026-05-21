@@ -2,7 +2,7 @@
 
 namespace UrlShortener.Models.Profile
 {
-    public class UrlStatisticsViewModel
+    public class ShortUrlStatisticsViewModel
     {
         public ShortUrl ShortUrl { get; set; } = null!;
 

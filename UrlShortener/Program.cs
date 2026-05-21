@@ -53,6 +53,7 @@ namespace UrlShortener
             builder.Services.AddScoped<IUrlClickRepository, UrlClickRepository>();
             builder.Services.AddScoped<IDataManager, DataManager>();
             builder.Services.AddScoped<IShortcutGeneratorService, ShortcutGeneratorService>();
+            builder.Services.AddScoped<IShortUrlCreationService, ShortUrlCreationService>();
 
             builder.Services.AddControllersWithViews();
 

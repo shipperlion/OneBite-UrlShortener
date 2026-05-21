@@ -1,6 +1,6 @@
 ﻿namespace UrlShortener.Models.Urls
 {
-    public class UrlCardViewModel
+    public class ShortUrlCardViewModel
     {
         public Guid? Id { get; set; }
 

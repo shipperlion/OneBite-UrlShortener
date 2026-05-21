@@ -27,7 +27,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Domain\Enums\" />
     <Folder Include="wwwroot\scss\" />
     <Folder Include="wwwroot\webfonts\" />
   </ItemGroup>

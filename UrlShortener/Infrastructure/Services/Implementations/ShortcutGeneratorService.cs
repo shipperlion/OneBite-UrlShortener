@@ -1,4 +1,5 @@
-﻿using UrlShortener.Domain.Interfaces;
+﻿using System.Security.Cryptography;
+using UrlShortener.Domain.Interfaces;
 using UrlShortener.Infrastructure.Services.Interfaces;
 
 namespace UrlShortener.Infrastructure.Services.Implementations
@@ -38,7 +39,8 @@ namespace UrlShortener.Infrastructure.Services.Implementations
 
             for (int i = 0; i < length; i++)
             {
-                chars[i] = Alphabet[_random.Next(Alphabet.Length)];
+                var index = RandomNumberGenerator.GetInt32(Alphabet.Length);
+                chars[i] = Alphabet[index];
             }
 
             return new string(chars);

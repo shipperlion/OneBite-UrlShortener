@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using UrlShortener.Domain.Entities;
 using UrlShortener.Domain.Exceptions;
-using UrlShortener.Domain.Interfaces;
 using UrlShortener.Infrastructure.Services.Interfaces;
 using UrlShortener.Models.Home;
 using UrlShortener.Models.Urls;
@@ -14,14 +13,14 @@ namespace UrlShortener.Web.Controllers
     public class UrlsController : Controller
     {
         private readonly IDataManager _dataManager;
-        private readonly IShortcutGeneratorService _shortcutGenerator;
+        private readonly IShortUrlCreationService _shortUrlCreationService;
 
         public UrlsController(
         IDataManager dataManager,
-        IShortcutGeneratorService generator)
+        IShortUrlCreationService shortUrlCreationService)
         {
             _dataManager = dataManager;
-            _shortcutGenerator = generator;
+            _shortUrlCreationService = shortUrlCreationService;
         }
 
         [HttpGet]
@@ -46,86 +45,35 @@ namespace UrlShortener.Web.Controllers
                     : Enumerable.Empty<ShortUrl>()
             };
 
-            if (!string.IsNullOrWhiteSpace(model.Alias))
-            {
-                if (await _dataManager.ShortUrls.ShortcutExistsAsync(model.Alias))
-                {
-                    ModelState.AddModelError(
-                        $"{nameof(HomeViewModel.CreateUrl)}.{nameof(model.Alias)}",
-                        "This alias is already taken");
-                }
-            }
-
             if (!ModelState.IsValid)
                 return View("~/Views/Home/Index.cshtml", vm);
 
-            const int maxRetries = 10;
+            var result = await _shortUrlCreationService.CreateAsync(model, userId);
 
-            for (int i = 0; i < maxRetries; i++)
+            if (!result.Succeeded)
             {
-                try
-                {
-                    var shortcut = string.IsNullOrWhiteSpace(model.Alias)
-                        ? await _shortcutGenerator.GenerateUniqueAsync()
-                        : model.Alias;
-
-                    var shortUrl = new ShortUrl(
-                        model.OriginalUrl,
-                        shortcut,
-                        userId,
-                        model.ExpiresAt);
-
-                    await _dataManager.ShortUrls.AddAsync(shortUrl);
-                    await _dataManager.SaveChangesAsync();
-
-                    TempData["LastCreatedShortUrlId"] = shortUrl.Id.ToString();
-
-                    if (userId is null)
-                    {
-                        Response.Cookies.Append(
-                            "last_short_link_id",
-                            shortUrl.Id.ToString(),
-                            new CookieOptions
-                            {
-                                Expires = DateTimeOffset.UtcNow.AddDays(3),
-                                HttpOnly = true,
-                                IsEssential = true
-                            });
-                    }
-
-                    return RedirectToAction("Index", "Home");
-                }
-                catch (DbUpdateException)
-                {
-                    if (!string.IsNullOrWhiteSpace(model.Alias))
-                    {
-                        ModelState.AddModelError(
-                            $"{nameof(HomeViewModel.CreateUrl)}.{nameof(model.Alias)}",
-                            "This alias is already taken");
-                        break;
-                    }
-                }
-                catch (InvalidExpirationException ex)
-                {
-                    ModelState.AddModelError(
-                        $"{nameof(HomeViewModel.CreateUrl)}.{nameof(model.ExpiresAt)}",
-                        ex.Message);
-                    break;
-                }
-                catch (InvalidShortcutException ex)
-                {
-                    ModelState.AddModelError(
-                        $"{nameof(HomeViewModel.CreateUrl)}.{nameof(model.Alias)}",
-                        ex.Message);
-                    break;
-                }
+                ModelState.AddModelError(result.Field!, result.ErrorMessage!);
+                return View("~/Views/Home/Index.cshtml", vm);
             }
 
-            ModelState.AddModelError(
-                $"{nameof(HomeViewModel.CreateUrl)}.{nameof(model.Alias)}",
-                "Could not generate unique short link. Try again.");
+            var shortUrl = result.ShortUrl!;
 
-            return View("~/Views/Home/Index.cshtml", vm);
+            TempData["LastCreatedShortUrlId"] = shortUrl.Id.ToString();
+
+            if (userId is null)
+            {
+                Response.Cookies.Append(
+                    "last_short_link_id",
+                    shortUrl.Id.ToString(),
+                    new CookieOptions
+                    {
+                        Expires = DateTimeOffset.UtcNow.AddDays(3),
+                        HttpOnly = true,
+                        IsEssential = true
+                    });
+            }
+
+            return RedirectToAction("Index", "Home");
         }
 
         public async Task<IActionResult> Index()
@@ -180,7 +128,7 @@ namespace UrlShortener.Web.Controllers
 
             var click = new UrlClick(url.Id);
 
-            await _dataManager.LinkClicks.AddAsync(click);
+            await _dataManager.UrlClicks.AddAsync(click);
             await _dataManager.SaveChangesAsync();
 
             return Redirect(url.OriginalUrl);

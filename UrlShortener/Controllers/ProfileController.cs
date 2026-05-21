@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using UrlShortener.Domain.Interfaces;
 using UrlShortener.Models.Profile;
 using Microsoft.AspNetCore.Identity;
 using UrlShortener.Infrastructure.Identity;
+using UrlShortener.Infrastructure.Services.Interfaces;
 
 namespace UrlShortener.Controllers
 {
@@ -126,7 +126,7 @@ namespace UrlShortener.Controllers
             if (shortUrl.UserId != userId)
                 return Forbid();
 
-            var clicks = await _dataManager.LinkClicks.GetByShortUrlAsync(id);
+            var clicks = await _dataManager.UrlClicks.GetByShortUrlAsync(id);
 
             if (date.HasValue)
             {
@@ -135,7 +135,7 @@ namespace UrlShortener.Controllers
                     .ToList();
             }
 
-            var model = new UrlStatisticsViewModel
+            var model = new ShortUrlStatisticsViewModel
             {
                 ShortUrl = shortUrl,
                 Clicks = clicks,

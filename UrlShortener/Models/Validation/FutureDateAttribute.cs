@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace UrlShortener.Validation
+namespace UrlShortener.Models.Validation
 {
     public class FutureDateAttribute : ValidationAttribute
     {

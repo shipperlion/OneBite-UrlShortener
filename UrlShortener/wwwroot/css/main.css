@@ -228,6 +228,7 @@ a#menu:hover {
 .input-style:focus {
     background-color: #f1f7f7;
     outline: none;
+    border-color: var(--blue);
 }
 
 .input-validation-error {

@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using UrlShortener.Validation;
+using UrlShortener.Models.Validation;
 
 namespace UrlShortener.Models.Urls
 {

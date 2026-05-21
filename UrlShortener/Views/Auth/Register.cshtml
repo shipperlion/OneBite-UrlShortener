@@ -6,9 +6,8 @@
     Layout = "_AuthLayout";
 }
 
-
 <div class="menu-container" style="background-color: #eaeaea;">
-    <div class="menu-box menu-box-name logo">
+    <div class="menu-box menu-box-name">
         <a asp-controller="Home" asp-action="Index">
             <img src="~/img/logo.png" class="logo">
         </a>
@@ -34,27 +33,27 @@
 
                 @Html.AntiForgeryToken()
 
-                <b><label asp-for="Email"></label></b><br>
-                <input class="input-style" asp-for="Email" />
-                <span asp-validation-for="Email"></span>
+                <div class="auth-field">
+                    <b><label asp-for="Email"></label></b>
+                    <input class="input-style" asp-for="Email" />
+                    <span asp-validation-for="Email"></span>
+                </div>
 
-                <br><br>
+                <div class="auth-field">
+                    <b><label asp-for="Password"></label></b>
+                    <input class="input-style"
+                           asp-for="Password"
+                           type="password" />
+                    <span asp-validation-for="Password"></span>
+                </div>
 
-                <b><label asp-for="Password"></label></b><br>
-                <input class="input-style"
-                       asp-for="Password"
-                       type="password" />
-                <span asp-validation-for="Password"></span>
-
-                <br><br>
-
-                <b><label asp-for="ConfirmPassword"></label></b><br>
-                <input class="input-style"
-                       asp-for="ConfirmPassword"
-                       type="password" />
-                <span asp-validation-for="ConfirmPassword"></span>
-
-                <br><br>
+                <div class="auth-field">
+                    <b><label asp-for="ConfirmPassword"></label></b>
+                    <input class="input-style"
+                           asp-for="ConfirmPassword"
+                           type="password" />
+                    <span asp-validation-for="ConfirmPassword"></span>
+                </div>
 
                 <div class="terms-container">
                     <input asp-for="AcceptTerms" />
@@ -72,19 +71,13 @@
                             Use of Cookies
                         </a>
                     </label>
+                    <span asp-validation-for="AcceptTerms"
+                          class="validation-message"></span>
                 </div>
 
-                <span asp-validation-for="AcceptTerms"
-                      class="validation-message"></span>
-
-                <br>
-
-                <center>
-                    <button class="submit-button little-text-size"
-                            type="submit">
-                        Sign Up
-                    </button>
-                </center>
+                <button class="submit-button little-text-size" type="submit">
+                    Sign Up
+                </button>
 
             </form>
         </div>

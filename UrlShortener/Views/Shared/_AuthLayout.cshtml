@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     @await Html.PartialAsync("_MetaPartial")
-    @await Html.PartialAsync("_CssPartial")
+    <link href="~/css/auth.css" rel="stylesheet" type="text/css" asp-append-version="true">
     <title>@ViewData["Title"] | @Configuration["Project:ProjectName"]</title>
 </head>
 <body>

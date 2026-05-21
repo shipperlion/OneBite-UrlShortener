@@ -33,35 +33,28 @@
 
                 @Html.AntiForgeryToken()
 
-                <b><label asp-for="Email"></label></b><br>
-                <input class="input-style" asp-for="Email" />
-                <span asp-validation-for="Email"></span>
+                <div class="auth-field">
+                    <b><label asp-for="Email"></label></b>
+                    <input class="input-style" asp-for="Email" />
+                    <span asp-validation-for="Email"></span>
+                </div>
 
-                <br><br>
-
-                <b><label asp-for="Password"></label></b><br>
-                <input class="input-style"
-                       asp-for="Password"
-                       type="password" />
-                <span asp-validation-for="Password"></span>
-
-                <br><br>
+                <div class="auth-field">
+                    <b><label asp-for="Password"></label></b>
+                    <input class="input-style"
+                           asp-for="Password"
+                           type="password" />
+                    <span asp-validation-for="Password"></span>
+                </div>
 
                 <div>
                     <input asp-for="RememberMe" />
                     <label asp-for="RememberMe">Keep me logged in</label>
                 </div>
 
-                <br>
-
-                <div class="auth-spacer"></div>
-
-                <center>
-                    <button class="submit-button little-text-size"
-                            type="submit">
-                        Log In
-                    </button>
-                </center>
+                <button class="submit-button little-text-size" type="submit">
+                    Log In
+                </button>
 
             </form>
         </div>

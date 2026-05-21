@@ -41,69 +41,73 @@ body {
     flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 40px 20px;
+    align-items: flex-start;
+    padding: 60px 20px;
 }
 
 .login-box {
-    width: 100%;
-    max-width: 500px;
-    height: 760px;
+    width: 500px;
     display: flex;
     flex-direction: column;
 }
 
-    .login-box h1 {
-        margin: 0 0 10px;
-    }
-
-.auth-switch {
-    margin-bottom: 25px;
+.login-box h1 {
+    margin: 0 0 8px;
 }
 
-/* ===== Form ===== */
+.auth-switch {
+    margin: 0 0 18px;
+    min-height: 30px;
+}
 
 .auth-card {
     width: 500px;
-    height: 650px;
 }
 
 .form-container {
-    width: 80%;
-    height: 520px;
+    width: 500px;
+    height: auto;
+    min-height: 300px;
     background-color: var(--window-color);
-    padding: 40px;
+    padding: 32px 40px;
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     box-shadow: 0 4px 8px rgba(0,0,0,.2);
     border-radius: 10px;
 }
 
 form {
+    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    height: 100%;
 }
 
 .input-style {
+    margin-top: 3%;
     width: 100%;
-    height: 42px;
-    margin-top: 8px;
-    margin-bottom: 15px;
-    padding: 0 12px;
-    border: 2px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
+
+    max-height: 30px;
+    height: 4vh;
+    min-height: 20px;
+
+    border-radius: 5px;
+    border: 2px solid #4f4f4f5d;
+
+    box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
 }
 
-    .input-style:focus {
-        outline: none;
-        border-color: var(--blue);
-    }
+.input-style:focus {
+    background-color: #f1f7f7;
+    outline: none;
+    border-color: var(--blue);
+}
 
+.auth-field {
+    margin-bottom: 12px;
+}
+
+.auth-spacer {
+    flex: 1;
+}
 /* ===== Validation ===== */
 
 .input-validation-error {
@@ -122,19 +126,17 @@ form {
     display: none;
 }
 
-/* ===== Terms ===== */
-
 .terms-container {
-    font-size: 14px;
-    margin: 15px 0;
+    font-size: 13px;
+    margin: 8px 0;
 }
 
 /* ===== Button ===== */
 
 .submit-button {
-    margin-top: auto;
     width: 100%;
-    height: 48px;
+    height: 44px;
+    margin-top: 18px;
     border: none;
     border-radius: 12px;
     background: var(--darker-blue);
@@ -145,9 +147,9 @@ form {
     transition: .2s;
 }
 
-    .submit-button:hover {
-        background: var(--signup-hover);
-    }
+.submit-button:hover {
+    background: var(--signup-hover);
+}
 
 /* ===== Text ===== */
 
@@ -167,12 +169,20 @@ form {
 /* ===== Mobile ===== */
 
 @media (max-width: 600px) {
-    .login-box {
+    .login-box,
+    .auth-card,
+    .form-container {
         width: 100%;
-        height: auto;
+    }
+
+    .login-box {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
     }
 
     .form-container {
-        min-height: 550px;
+        height: auto;
+        min-height: 300px;
     }
 }

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using UrlShortener.Domain.Entities;
-using UrlShortener.Domain.Interfaces;
+using UrlShortener.Infrastructure.Services.Interfaces;
 using UrlShortener.Models.Home;
 
 namespace UrlShortener.Controllers

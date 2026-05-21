@@ -21,7 +21,7 @@ else
             var shortUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/{url.Shortcut}";
 
             <partial name="~/Views/Shared/_UrlCardPartial.cshtml"
-                     model="new UrlCardViewModel
+                     model="new ShortUrlCardViewModel
                      {
                          Id = url.Id,
                          ShortUrl = shortUrl,
