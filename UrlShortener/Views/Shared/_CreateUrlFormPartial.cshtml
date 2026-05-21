@@ -3,7 +3,7 @@
 
 <h1 class="sub-header-size">Shorten your URL right here, right now!</h1>
 <p class="text-size">With this online-tool you can shorten your URLs, track analytics and customize your links</p>
-<form asp-controller="Urls" asp-action="Create" method="post" class="form-container">
+<form asp-controller="Urls" asp-action="Create" method="post" class="form-container" novalidate>
     @Html.AntiForgeryToken()
 
     <b><label asp-for="CreateUrl.OriginalUrl"></label></b><br>
