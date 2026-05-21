@@ -90,7 +90,6 @@ body {
     min-height: 30px;
     border-radius: 15px;
     border: 1px solid #eaeaea5d;
-
 }
 
 .logo {
@@ -101,6 +100,8 @@ body {
 
 .authorization {
     margin: 0;
+    font-size: clamp(14px, 1.4vw, 18px);
+    font-weight: 1000;
 }
 
 button#log-in {
