@@ -45,6 +45,14 @@ namespace UrlShortener.Web.Controllers
                     : Enumerable.Empty<ShortUrl>()
             };
 
+            if (!string.IsNullOrWhiteSpace(model.Alias) &&
+                await _dataManager.ShortUrls.ShortcutExistsAsync(model.Alias))
+            {
+                ModelState.AddModelError(
+                    $"{nameof(HomeViewModel.CreateUrl)}.{nameof(model.Alias)}",
+                    "This alias is already taken");
+            }
+
             if (!ModelState.IsValid)
                 return View("~/Views/Home/Index.cshtml", vm);
 
