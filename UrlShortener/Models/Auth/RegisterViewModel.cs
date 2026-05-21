@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using UrlShortener.Models.Validation;
 
 namespace UrlShortener.Models.Auth
 {
@@ -21,8 +22,7 @@ namespace UrlShortener.Models.Auth
         [DataType(DataType.Password)]
         public string ConfirmPassword { get; set; } = null!;
 
-        [Range(typeof(bool), "true", "true",
-        ErrorMessage = "You must accept the terms")]
+        [MustBeTrue(ErrorMessage = "You must accept the terms")]
         public bool AcceptTerms { get; set; }
     }
 }
