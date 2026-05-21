@@ -17,6 +17,7 @@ namespace UrlShortener.Infrastructure.Identity
         public void Delete()
         {
             IsDeleted = true;
+            UpdatedAt = DateTime.UtcNow;
         }
 
         public void UpdateProfile(string? firstName, string? lastName)

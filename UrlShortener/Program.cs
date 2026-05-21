@@ -55,6 +55,12 @@ namespace UrlShortener
             builder.Services.AddScoped<IShortcutGeneratorService, ShortcutGeneratorService>();
             builder.Services.AddScoped<IShortUrlCreationService, ShortUrlCreationService>();
 
+            builder.Services.Configure<RouteOptions>(options =>
+            {
+                options.LowercaseUrls = true;
+                options.LowercaseQueryStrings = true;
+            });
+
             builder.Services.AddControllersWithViews();
 
             WebApplication app = builder.Build();

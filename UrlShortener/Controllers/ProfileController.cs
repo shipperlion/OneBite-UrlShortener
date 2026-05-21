@@ -142,15 +142,19 @@ namespace UrlShortener.Controllers
         [HttpGet]
         public IActionResult Security()
         {
-            return View(new ChangePasswordViewModel());
+            return View(new SecurityViewModel());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Security(ChangePasswordViewModel model)
+        public async Task<IActionResult> ChangePassword(SecurityViewModel model)
         {
+            ModelState.Remove($"{nameof(SecurityViewModel.DeleteAccount)}.{nameof(DeleteAccountViewModel.Password)}");
+            ModelState.Remove($"{nameof(SecurityViewModel.DeleteAccount)}.{nameof(DeleteAccountViewModel.ConfirmationPhrase)}");
+            ModelState.Remove($"{nameof(SecurityViewModel.DeleteAccount)}.{nameof(DeleteAccountViewModel.ExpectedPhrase)}");
+
             if (!ModelState.IsValid)
-                return View(model);
+                return View("Security", model);
 
             var user = await _userManager.GetUserAsync(User);
 
@@ -159,8 +163,8 @@ namespace UrlShortener.Controllers
 
             var result = await _userManager.ChangePasswordAsync(
                 user,
-                model.CurrentPassword,
-                model.NewPassword);
+                model.ChangePassword.CurrentPassword,
+                model.ChangePassword.NewPassword);
 
             if (!result.Succeeded)
             {
@@ -169,18 +173,18 @@ namespace UrlShortener.Controllers
                     if (error.Code == "PasswordMismatch")
                     {
                         ModelState.AddModelError(
-                            nameof(model.CurrentPassword),
+                            $"{nameof(SecurityViewModel.ChangePassword)}.{nameof(ChangePasswordViewModel.CurrentPassword)}",
                             "Current password is incorrect");
                     }
                     else
                     {
                         ModelState.AddModelError(
-                            nameof(model.NewPassword),
+                            $"{nameof(SecurityViewModel.ChangePassword)}.{nameof(ChangePasswordViewModel.NewPassword)}",
                             error.Description);
                     }
                 }
 
-                return View(model);
+                return View("Security", model);
             }
 
             await _signInManager.RefreshSignInAsync(user);
@@ -188,6 +192,63 @@ namespace UrlShortener.Controllers
             TempData["PasswordChanged"] = true;
 
             return RedirectToAction(nameof(Security));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteAccount(SecurityViewModel model)
+        {
+            ModelState.Remove($"{nameof(SecurityViewModel.ChangePassword)}.{nameof(ChangePasswordViewModel.CurrentPassword)}");
+            ModelState.Remove($"{nameof(SecurityViewModel.ChangePassword)}.{nameof(ChangePasswordViewModel.NewPassword)}");
+            ModelState.Remove($"{nameof(SecurityViewModel.ChangePassword)}.{nameof(ChangePasswordViewModel.ConfirmPassword)}");
+
+            if (!ModelState.IsValid)
+                return View("Security", model);
+
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user is null)
+                return Challenge();
+
+            var isPasswordValid = await _userManager.CheckPasswordAsync(
+                user,
+                model.DeleteAccount.Password);
+
+            if (!isPasswordValid)
+            {
+                ModelState.AddModelError(
+                    $"{nameof(SecurityViewModel.DeleteAccount)}.{nameof(DeleteAccountViewModel.Password)}",
+                    "Current password is incorrect");
+
+                return View("Security", model);
+            }
+
+            if (model.DeleteAccount.ConfirmationPhrase != model.DeleteAccount.ExpectedPhrase)
+            {
+                ModelState.AddModelError(
+                    $"{nameof(SecurityViewModel.DeleteAccount)}.{nameof(DeleteAccountViewModel.ConfirmationPhrase)}",
+                    "Confirmation phrase is incorrect");
+
+                return View("Security", model);
+            }
+
+            user.Delete();
+
+            var result = await _userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+
+                return View("Security", model);
+            }
+
+            await _signInManager.SignOutAsync();
+
+            return RedirectToAction("Index", "Home");
         }
     }
 }

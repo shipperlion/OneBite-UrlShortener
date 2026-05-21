@@ -1,12 +1,12 @@
 ﻿@using UrlShortener.Models.Profile
-@model ChangePasswordViewModel
+@model SecurityViewModel
 
 @{
     Layout = "_ProfileLayout";
     ViewData["Title"] = "Security";
 }
 
-<h2>Change password</h2>
+<h2>Security</h2>
 
 @if (TempData["PasswordChanged"] is not null)
 {
@@ -16,31 +16,33 @@
 }
 
 <form asp-controller="Profile"
-      asp-action="Security"
+      asp-action="ChangePassword"
       method="post"
       class="profile-card">
 
     @Html.AntiForgeryToken()
 
+    <h3>Change password</h3>
+
     <div class="profile-form-group">
-        <label asp-for="CurrentPassword"></label>
-        <input asp-for="CurrentPassword"
+        <label asp-for="ChangePassword.CurrentPassword"></label>
+        <input asp-for="ChangePassword.CurrentPassword"
                class="input-style" />
-        <span asp-validation-for="CurrentPassword"></span>
+        <span asp-validation-for="ChangePassword.CurrentPassword"></span>
     </div>
 
     <div class="profile-form-group">
-        <label asp-for="NewPassword"></label>
-        <input asp-for="NewPassword"
+        <label asp-for="ChangePassword.NewPassword"></label>
+        <input asp-for="ChangePassword.NewPassword"
                class="input-style" />
-        <span asp-validation-for="NewPassword"></span>
+        <span asp-validation-for="ChangePassword.NewPassword"></span>
     </div>
 
     <div class="profile-form-group">
-        <label asp-for="ConfirmPassword"></label>
-        <input asp-for="ConfirmPassword"
+        <label asp-for="ChangePassword.ConfirmPassword"></label>
+        <input asp-for="ChangePassword.ConfirmPassword"
                class="input-style" />
-        <span asp-validation-for="ConfirmPassword"></span>
+        <span asp-validation-for="ChangePassword.ConfirmPassword"></span>
     </div>
 
     <button type="submit"
@@ -48,6 +50,42 @@
         Change password
     </button>
 </form>
+
+<div class="profile-card danger-zone">
+    <h3>Delete account</h3>
+
+    <p>
+        This action will delete your account. Your links will not be deactivated,
+        but you will no longer be able to manage them.
+    </p>
+
+    <form asp-controller="Profile"
+          asp-action="DeleteAccount"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div class="profile-form-group">
+            <label asp-for="DeleteAccount.Password"></label>
+            <input asp-for="DeleteAccount.Password"
+                   class="input-style" />
+            <span asp-validation-for="DeleteAccount.Password"></span>
+        </div>
+
+        <div class="profile-form-group">
+            <label asp-for="DeleteAccount.ConfirmationPhrase"></label>
+            <input asp-for="DeleteAccount.ConfirmationPhrase"
+                   class="input-style"
+                   placeholder="I want to delete my account" />
+            <span asp-validation-for="DeleteAccount.ConfirmationPhrase"></span>
+        </div>
+
+        <button type="submit"
+                class="danger-button">
+            Delete account
+        </button>
+    </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

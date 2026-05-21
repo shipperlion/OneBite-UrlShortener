@@ -85,8 +85,19 @@ namespace UrlShortener.Web.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
+            var user = await _userManager.FindByEmailAsync(model.Email);
+
+            if (user is null || user.IsDeleted)
+            {
+                ModelState.AddModelError(nameof(model.Email), " ");
+                ModelState.AddModelError(nameof(model.Password), "Invalid email or password");
+
+                return View(model);
+            }
+
             var result = await _signInManager.PasswordSignInAsync(
-                model.Email,
+                user,
+
                 model.Password,
                 model.RememberMe,
                 false);
