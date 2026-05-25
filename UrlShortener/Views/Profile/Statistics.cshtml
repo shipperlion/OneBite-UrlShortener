@@ -58,6 +58,18 @@
             class="input-style"
             onchange="this.form.submit()">
 
+        <option value="Day" selected="@(Model.SelectedPeriod == StatisticsPeriod.Day)">
+            Last day
+        </option>
+
+        <option value="ThreeDays" selected="@(Model.SelectedPeriod == StatisticsPeriod.ThreeDays)">
+            Last 3 days
+        </option>
+
+        <option value="Week" selected="@(Model.SelectedPeriod == StatisticsPeriod.Week)">
+            Last week
+        </option>
+
         <option value="Month" selected="@(Model.SelectedPeriod == StatisticsPeriod.Month)">
             Last month
         </option>

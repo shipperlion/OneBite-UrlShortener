@@ -2,6 +2,9 @@
 {
     public enum StatisticsPeriod
     {
+        Day,
+        ThreeDays,
+        Week,
         Month,
         ThreeMonths,
         SixMonths,

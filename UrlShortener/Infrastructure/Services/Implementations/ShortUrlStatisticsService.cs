@@ -69,6 +69,9 @@ namespace UrlShortener.Infrastructure.Services.Implementations
 
             return period switch
             {
+                StatisticsPeriod.Day => now.AddDays(-1),
+                StatisticsPeriod.ThreeDays => now.AddDays(-3),
+                StatisticsPeriod.Week => now.AddDays(-7),
                 StatisticsPeriod.Month => now.AddMonths(-1),
                 StatisticsPeriod.ThreeMonths => now.AddMonths(-3),
                 StatisticsPeriod.SixMonths => now.AddMonths(-6),
