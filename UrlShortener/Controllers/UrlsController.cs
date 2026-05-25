@@ -13,16 +13,19 @@ namespace UrlShortener.Web.Controllers
     {
         private readonly IDataManager _dataManager;
         private readonly IShortUrlCreationService _shortUrlCreationService;
-        private readonly IPasswordHasher<ShortUrl> _passwordHasher;
+        private readonly IShortUrlPasswordService _shortUrlPasswordService;
+        private readonly IUrlClickService _urlClickService;
 
         public UrlsController(
         IDataManager dataManager,
         IShortUrlCreationService shortUrlCreationService,
-        IPasswordHasher<ShortUrl> passwordHasher)
+        IShortUrlPasswordService shortUrlPasswordService,
+        IUrlClickService urlClickService)
         {
             _dataManager = dataManager;
             _shortUrlCreationService = shortUrlCreationService;
-            _passwordHasher = passwordHasher;
+            _shortUrlPasswordService = shortUrlPasswordService;
+            _urlClickService = urlClickService;
         }
 
         [HttpGet]
@@ -141,19 +144,9 @@ namespace UrlShortener.Web.Controllers
                     new { shortcut = url.Shortcut });
             }
 
-            await RegisterSuccessfulClickAsync(url);
+            await _urlClickService.RegisterClickAsync(url);
 
             return Redirect(url.OriginalUrl);
-        }
-
-        private async Task RegisterSuccessfulClickAsync(ShortUrl url)
-        {
-            url.RegisterClick();
-
-            var click = new UrlClick(url.Id);
-
-            await _dataManager.UrlClicks.AddAsync(click);
-            await _dataManager.SaveChangesAsync();
         }
 
         [HttpGet]
@@ -187,15 +180,10 @@ namespace UrlShortener.Web.Controllers
             if (url == null || !url.IsActive || url.IsExpired())
                 return NotFound();
 
-            if (!url.HasPassword || string.IsNullOrWhiteSpace(url.PasswordHash))
+            if (!url.HasPassword)
                 return RedirectToAction(nameof(RedirectToOriginal), new { shortcut = model.Shortcut });
 
-            var verificationResult = _passwordHasher.VerifyHashedPassword(
-                url,
-                url.PasswordHash,
-                model.Password);
-
-            if (verificationResult == PasswordVerificationResult.Failed)
+            if (!_shortUrlPasswordService.VerifyPassword(url, model.Password))
             {
                 ModelState.AddModelError(
                     nameof(model.Password),
@@ -204,7 +192,7 @@ namespace UrlShortener.Web.Controllers
                 return View(model);
             }
 
-            await RegisterSuccessfulClickAsync(url);
+            await _urlClickService.RegisterClickAsync(url);
 
             return Redirect(url.OriginalUrl);
         }
@@ -244,47 +232,33 @@ namespace UrlShortener.Web.Controllers
             if (url is null)
                 return NotFound();
 
-            if (url.UserId != User.FindFirstValue(ClaimTypes.NameIdentifier))
+            if (!IsOwner(url))
                 return Forbid();
 
-            model.Shortcut = url.Shortcut;
-            model.ShortUrl = $"{Request.Scheme}://{Request.Host}/{url.Shortcut}";
-            model.HasPassword = url.HasPassword;
+            FillPasswordProtectionViewModel(model, url);
 
             if (!ModelState.IsValid)
                 return View(model);
 
-            var passwordHash = _passwordHasher.HashPassword(url, model.Password);
-
-            url.SetPasswordHash(passwordHash);
-
-            await _dataManager.SaveChangesAsync();
+            await _shortUrlPasswordService.SetPasswordAsync(url, model.Password);
 
             TempData["PasswordProtectionUpdated"] = true;
 
             return RedirectToAction(nameof(PasswordProtection), new { id = url.Id });
         }
 
-        [HttpPost]
-        [Authorize]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> RemovePasswordProtection(Guid id)
+        private void FillPasswordProtectionViewModel(
+            ShortUrlPasswordViewModel model,
+            ShortUrl url)
         {
-            var url = await _dataManager.ShortUrls.GetByIdAsync(id);
+            model.Shortcut = url.Shortcut;
+            model.ShortUrl = $"{Request.Scheme}://{Request.Host}/{url.Shortcut}";
+            model.HasPassword = url.HasPassword;
+        }
 
-            if (url is null)
-                return NotFound();
-
-            if (url.UserId != User.FindFirstValue(ClaimTypes.NameIdentifier))
-                return Forbid();
-
-            url.RemovePassword();
-
-            await _dataManager.SaveChangesAsync();
-
-            TempData["PasswordProtectionRemoved"] = true;
-
-            return RedirectToAction(nameof(PasswordProtection), new { id = url.Id });
+        private bool IsOwner(ShortUrl shortUrl)
+        {
+            return shortUrl.UserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
         }
     }
 }
