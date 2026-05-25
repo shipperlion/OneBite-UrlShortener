@@ -23,5 +23,7 @@
         public bool IsActive { get; set; }
 
         public bool ShowManageActions { get; set; }
+
+        public bool IsPasswordProtected { get; set; }
     }
 }

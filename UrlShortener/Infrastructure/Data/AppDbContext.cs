@@ -32,6 +32,9 @@ namespace UrlShortener.Infrastructure.Data
                     .IsRequired()
                     .HasMaxLength(ShortUrl.MaxShortcutLength);
 
+                entity.Property(x => x.PasswordHash)
+                    .HasMaxLength(500);
+
                 entity.Property(x => x.IsActive)
                     .IsRequired();
 

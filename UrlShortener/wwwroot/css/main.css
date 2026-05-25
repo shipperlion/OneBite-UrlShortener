@@ -757,3 +757,15 @@ a#footer:hover {
 .danger-button:hover {
     background: #7f1d28;
 }
+
+/* ======================= Url Password ======================= */
+
+.protected-status {
+    background: #e8f0ff;
+    color: #10405c;
+    border: 1px solid #b6cff5;
+}
+
+.url-status i {
+    margin-right: 4px;
+}

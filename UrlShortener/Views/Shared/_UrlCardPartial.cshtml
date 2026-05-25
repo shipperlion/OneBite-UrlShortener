@@ -30,6 +30,14 @@
                 <span class="url-status @(Model.IsActive ? "active-status" : "inactive-status")">
                     @(Model.IsActive ? "Active" : "Inactive")
                 </span>
+
+                @if (Model.IsPasswordProtected)
+                {
+                    <span class="url-status protected-status">
+                        <i class="bi bi-lock-fill"></i>
+                        Protected
+                    </span>
+                }
             </div>
         }
     </div>
@@ -44,6 +52,14 @@
 
         @if (Model.ShowManageActions && Model.Id.HasValue)
         {
+            <a class="icon-btn"
+               asp-controller="Urls"
+               asp-action="PasswordProtection"
+               asp-route-id="@Model.Id"
+               title="Password protection">
+                <i class="bi @(Model.IsPasswordProtected ? "bi-lock-fill" : "bi-unlock")"></i>
+            </a>
+
             <a class="icon-btn"
                asp-controller="Profile"
                asp-action="Statistics"

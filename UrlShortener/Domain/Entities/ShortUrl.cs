@@ -22,6 +22,10 @@ namespace UrlShortener.Domain.Entities
         public int ClickCount { get; private set; }
         public DateTime? LastClickedAt { get; private set; }
 
+        public string? PasswordHash { get; private set; }
+        public bool HasPassword =>
+            !string.IsNullOrWhiteSpace(PasswordHash);
+
         private ShortUrl() { }
 
         public ShortUrl(
@@ -102,6 +106,21 @@ namespace UrlShortener.Domain.Entities
         {
             ClickCount++;
             LastClickedAt = DateTime.UtcNow;
+            UpdateTimestamp();
+        }
+
+        public void SetPasswordHash(string passwordHash)
+        {
+            if (string.IsNullOrWhiteSpace(passwordHash))
+                throw new ArgumentException("Password hash cannot be empty.");
+
+            PasswordHash = passwordHash;
+            UpdateTimestamp();
+        }
+
+        public void RemovePassword()
+        {
+            PasswordHash = null;
             UpdateTimestamp();
         }
     }

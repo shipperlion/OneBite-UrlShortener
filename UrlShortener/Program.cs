@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using UrlShortener.Domain.Entities;
 using UrlShortener.Domain.Interfaces;
 using UrlShortener.Infrastructure.Configurations;
 using UrlShortener.Infrastructure.Data;
@@ -54,6 +55,7 @@ namespace UrlShortener
             builder.Services.AddScoped<IDataManager, DataManager>();
             builder.Services.AddScoped<IShortcutGeneratorService, ShortcutGeneratorService>();
             builder.Services.AddScoped<IShortUrlCreationService, ShortUrlCreationService>();
+            builder.Services.AddScoped<IPasswordHasher<ShortUrl>, PasswordHasher<ShortUrl>>();
 
             builder.Services.Configure<RouteOptions>(options =>
             {

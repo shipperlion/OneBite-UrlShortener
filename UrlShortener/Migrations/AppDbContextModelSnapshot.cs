@@ -181,6 +181,10 @@ namespace UrlShortener.Migrations
                         .HasMaxLength(2048)
                         .HasColumnType("nvarchar(2048)");
 
+                    b.Property<string>("PasswordHash")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<string>("Shortcut")
                         .IsRequired()
                         .HasMaxLength(20)
