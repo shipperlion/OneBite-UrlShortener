@@ -44,16 +44,69 @@
     </p>
 </div>
 
-<h3>Clicks by day</h3>
+<form asp-controller="Profile"
+      asp-action="Statistics"
+      method="get"
+      class="stats-filter-form">
+
+    <input type="hidden" name="id" value="@Model.ShortUrl.Id" />
+
+    <label for="period"><b>Period:</b></label>
+
+    <select id="period"
+            name="period"
+            class="input-style"
+            onchange="this.form.submit()">
+
+        <option value="Month" selected="@(Model.SelectedPeriod == StatisticsPeriod.Month)">
+            Last month
+        </option>
+
+        <option value="ThreeMonths" selected="@(Model.SelectedPeriod == StatisticsPeriod.ThreeMonths)">
+            Last 3 months
+        </option>
+
+        <option value="SixMonths" selected="@(Model.SelectedPeriod == StatisticsPeriod.SixMonths)">
+            Last 6 months
+        </option>
+
+        <option value="Year" selected="@(Model.SelectedPeriod == StatisticsPeriod.Year)">
+            Last year
+        </option>
+
+        <option value="AllTime" selected="@(Model.SelectedPeriod == StatisticsPeriod.AllTime)">
+            All time
+        </option>
+    </select>
+</form>
 
 @if (!Model.Clicks.Any())
 {
-    <p>No clicks yet.</p>
+    <p>No clicks for selected period.</p>
 }
 else
 {
-    <div class="chart-container">
-        <canvas id="clicksByDayChart"></canvas>
+    <div class="stats-charts-grid">
+        <div class="stats-chart-card">
+            <h3>Clicks by day</h3>
+            <div class="chart-container">
+                <canvas id="clicksByDayChart"></canvas>
+            </div>
+        </div>
+
+        <div class="stats-chart-card">
+            <h3>Browsers</h3>
+            <div class="chart-container small-chart">
+                <canvas id="browsersChart"></canvas>
+            </div>
+        </div>
+
+        <div class="stats-chart-card">
+            <h3>Devices</h3>
+            <div class="chart-container small-chart">
+                <canvas id="devicesChart"></canvas>
+            </div>
+        </div>
     </div>
 }
 
@@ -61,20 +114,14 @@ else
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="~/js/statistics-chart.js" asp-append-version="true"></script>
 
-    @{
-        var clicksByDay = Model.Clicks
-            .GroupBy(x => x.ClickedAt.Date)
-            .OrderBy(x => x.Key)
-            .Select(g => new
-            {
-                date = g.Key.ToString("yyyy-MM-dd"),
-                count = g.Count()
-            })
-            .ToList();
-    }
-
-    <script>
-        const clicksByDay = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(clicksByDay));
-        renderClicksByDayChart("clicksByDayChart", clicksByDay);
+    <script id="statistics-data" type="application/json">
+        @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
+        {
+            clicksByDay = Model.ClicksByDay,
+            browsers = Model.Browsers,
+            devices = Model.Devices
+        }))
     </script>
+
+    <script src="~/js/statistics-page.js" asp-append-version="true"></script>
 }

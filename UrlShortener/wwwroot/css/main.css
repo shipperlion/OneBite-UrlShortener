@@ -706,11 +706,41 @@ a#footer:hover {
     height: 24px;
 }
 
+.stats-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.stats-filter-form select {
+    max-width: 220px;
+}
+
+.stats-charts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.stats-chart-card {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
 .chart-container {
     width: 100%;
     max-width: 700px;
     height: 320px;
     margin-top: 20px;
+}
+
+.small-chart {
+    max-width: 500px;
+    height: 280px;
 }
 
 /* ======================= Security ======================= */

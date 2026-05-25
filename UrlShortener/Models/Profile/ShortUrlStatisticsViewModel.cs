@@ -7,9 +7,14 @@ namespace UrlShortener.Models.Profile
         public ShortUrl ShortUrl { get; set; } = null!;
 
         public IEnumerable<UrlClick> Clicks { get; set; } = [];
-        public DateTime? SelectedDate { get; set; }
+        public StatisticsPeriod SelectedPeriod { get; set; } = StatisticsPeriod.AllTime;
 
         public int TotalClicks => ShortUrl.ClickCount;
         public DateTime? LastClickedAt => ShortUrl.LastClickedAt;
+        public List<ChartItemViewModel> ClicksByDay { get; set; } = [];
+
+        public List<ChartItemViewModel> Browsers { get; set; } = [];
+
+        public List<ChartItemViewModel> Devices { get; set; } = [];
     }
 }

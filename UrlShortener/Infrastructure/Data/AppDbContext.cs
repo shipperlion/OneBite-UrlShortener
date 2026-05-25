@@ -61,6 +61,20 @@ namespace UrlShortener.Infrastructure.Data
                     .WithMany()
                     .HasForeignKey(x => x.ShortUrlId)
                     .OnDelete(DeleteBehavior.Cascade);
+
+                entity.Property(x => x.UserAgent)
+                .HasMaxLength(UrlClick.MaxUserAgentLength);
+
+                entity.Property(x => x.Browser)
+                    .IsRequired()
+                    .HasMaxLength(UrlClick.MaxBrowserLength);
+
+                entity.Property(x => x.DeviceType)
+                    .IsRequired()
+                    .HasMaxLength(UrlClick.MaxDeviceTypeLength);
+
+                entity.Property(x => x.ClickedAt)
+                    .IsRequired();
             });
         }
     }

@@ -4,6 +4,6 @@ namespace UrlShortener.Infrastructure.Services.Interfaces
 {
     public interface IUrlClickService
     {
-        Task RegisterClickAsync(ShortUrl shortUrl);
+        Task RegisterClickAsync(ShortUrl shortUrl, string? userAgent);
     }
 }

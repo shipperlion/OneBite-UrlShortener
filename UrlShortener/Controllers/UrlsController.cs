@@ -144,7 +144,9 @@ namespace UrlShortener.Web.Controllers
                     new { shortcut = url.Shortcut });
             }
 
-            await _urlClickService.RegisterClickAsync(url);
+            await _urlClickService.RegisterClickAsync(
+                url,
+                Request.Headers.UserAgent.ToString());
 
             return Redirect(url.OriginalUrl);
         }
@@ -192,7 +194,9 @@ namespace UrlShortener.Web.Controllers
                 return View(model);
             }
 
-            await _urlClickService.RegisterClickAsync(url);
+            await _urlClickService.RegisterClickAsync(
+                url,
+                Request.Headers.UserAgent.ToString());
 
             return Redirect(url.OriginalUrl);
         }

@@ -58,6 +58,7 @@ namespace UrlShortener
             builder.Services.AddScoped<IPasswordHasher<ShortUrl>, PasswordHasher<ShortUrl>>();
             builder.Services.AddScoped<IShortUrlPasswordService, ShortUrlPasswordService>();
             builder.Services.AddScoped<IUrlClickService, UrlClickService>();
+            builder.Services.AddScoped<IShortUrlStatisticsService, ShortUrlStatisticsService>();
 
             builder.Services.Configure<RouteOptions>(options =>
             {

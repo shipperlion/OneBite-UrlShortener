@@ -14,15 +14,18 @@ namespace UrlShortener.Controllers
         private readonly IDataManager _dataManager;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IShortUrlStatisticsService _statisticsService;
 
         public ProfileController(
             IDataManager dataManager,
             UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager)
+            SignInManager<ApplicationUser> signInManager,
+            IShortUrlStatisticsService statisticsService)
         {
             _dataManager = dataManager;
             _userManager = userManager;
             _signInManager = signInManager;
+            _statisticsService = statisticsService;
         }
 
         [HttpGet]
@@ -108,7 +111,9 @@ namespace UrlShortener.Controllers
             return View(user);
         }
 
-        public async Task<IActionResult> Statistics(Guid id, DateTime? date)
+        public async Task<IActionResult> Statistics(
+            Guid id,
+            StatisticsPeriod period = StatisticsPeriod.AllTime)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -122,19 +127,10 @@ namespace UrlShortener.Controllers
 
             var clicks = await _dataManager.UrlClicks.GetByShortUrlAsync(id);
 
-            if (date.HasValue)
-            {
-                clicks = clicks
-                    .Where(x => x.ClickedAt.Date == date.Value.Date)
-                    .ToList();
-            }
-
-            var model = new ShortUrlStatisticsViewModel
-            {
-                ShortUrl = shortUrl,
-                Clicks = clicks,
-                SelectedDate = date
-            };
+            var model = _statisticsService.BuildStatisticsViewModel(
+                shortUrl,
+                clicks,
+                period);
 
             return View(model);
         }
