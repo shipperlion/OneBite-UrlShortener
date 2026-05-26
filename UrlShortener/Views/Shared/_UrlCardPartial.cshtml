@@ -67,10 +67,7 @@
                title="Statistics">
                 <i class="bi bi-bar-chart"></i>
             </a>
-        }
 
-        @if (Model.ShowManageActions && Model.Id.HasValue && Model.IsActive == true)
-        {
             <form asp-controller="Urls"
                   asp-action="Deactivate"
                   asp-route-id="@Model.Id"
@@ -79,8 +76,9 @@
                 @Html.AntiForgeryToken()
 
                 <button type="submit"
-                        class="icon-btn"
-                        title="Deactivate">
+                        class="icon-btn @(Model.IsActive ? "" : "disabled-icon-btn")"
+                        title="@(Model.IsActive ? "Deactivate" : "Already inactive")"
+                        disabled="@(!Model.IsActive)">
                     <i class="bi bi-slash-circle"></i>
                 </button>
             </form>

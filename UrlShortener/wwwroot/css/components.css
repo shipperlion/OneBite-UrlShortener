@@ -1,0 +1,245 @@
+﻿.links-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.link-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    gap: 12px;
+    overflow: visible;
+}
+
+.icon-btn {
+    width: clamp(26px, 2vw, 34px);
+    height: clamp(26px, 2vw, 34px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: #3479a6;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+}
+
+.icon-btn:hover {
+    background: #24638c;
+}
+
+.icon-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.icon-btn i {
+    font-size: clamp(12px, 1.2vw, 16px);
+}
+
+.url-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.url-status i {
+    margin-right: 4px;
+}
+
+.active-status {
+    background: #dff5e3;
+    color: #1f7a35;
+}
+
+.inactive-status {
+    background: #f8d7da;
+    color: #a12632;
+}
+
+.protected-status {
+    background: #e8f0ff;
+    color: #10405c;
+    border: 1px solid #b6cff5;
+}
+
+.link-left {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.short-link {
+    font-weight: 700;
+    color: #10405c;
+    text-decoration: none;
+
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.short-link:hover {
+    text-decoration: underline;
+}
+
+.original-link {
+    font-size: 12px;
+    color: gray;
+    word-break: break-all;
+    max-width: 100%;
+}
+
+.link-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    align-items: center;
+    overflow: visible;
+}
+
+.action-btn {
+    border: none;
+    background: #3479a6;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.action-btn:hover {
+    background: #24638c;
+}
+
+.copy-tooltip {
+    position: absolute;
+    bottom: 110%;
+    right: 0;
+    background: #222;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 10000;
+}
+
+.copy-tooltip.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+@media (max-width: 768px) {
+    .link-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .link-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+.url-meta {
+    margin-top: 4px;
+}
+
+.link-main-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.link-favicon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.link-main-row .short-link {
+    min-width: 0;
+    flex: 1;
+}
+
+.share-wrapper {
+    position: relative;
+    overflow: visible;
+}
+
+.share-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 42px;
+    min-width: 140px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.18);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.share-menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.share-menu a,
+.share-menu button {
+        border: none;
+        background: white;
+        color: #10405c;
+        text-align: left;
+        padding: 10px 12px;
+        font-size: 14px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+.share-menu a:hover,
+.share-menu button:hover {
+    background: #f1f1f1;
+}
+
+.pagination {
+    width: 100%;
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.pagination-btn {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #3479a6;
+    color: white;
+    text-decoration: none;
+}
+
+.pagination-btn:hover {
+    background: #24638c;
+}
