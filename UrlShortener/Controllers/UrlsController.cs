@@ -264,5 +264,25 @@ namespace UrlShortener.Web.Controllers
         {
             return shortUrl.UserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
         }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RemovePasswordProtection(Guid id)
+        {
+            var url = await _dataManager.ShortUrls.GetByIdAsync(id);
+
+            if (url is null)
+                return NotFound();
+
+            if (!IsOwner(url))
+                return Forbid();
+
+            await _shortUrlPasswordService.RemovePasswordAsync(url);
+
+            TempData["PasswordProtectionRemoved"] = true;
+
+            return RedirectToAction(nameof(PasswordProtection), new { id = url.Id });
+        }
     }
 }

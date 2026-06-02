@@ -14,8 +14,8 @@ namespace UrlShortener.Domain.Entities
         public DateTime ClickedAt { get; private set; }
 
         public string? UserAgent { get; private set; }
-        public string? Browser { get; private set; } = null!;
-        public string? DeviceType { get; private set; } = null!;
+        public string? Browser { get; private set; }
+        public string? DeviceType { get; private set; }
 
         private UrlClick() { }
 

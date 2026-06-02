@@ -186,16 +186,6 @@ button#log-out:hover {
     background-color: var(--signup-hover);
 }
 
-.menu-active {
-    color: var(--white-font) !important;
-    pointer-events: none;
-    cursor: default;
-}
-
-.disabled-link {
-    opacity: 1;
-}
-
 .url-form-container {
     width: 80%;
     background-color: var(--window-color);

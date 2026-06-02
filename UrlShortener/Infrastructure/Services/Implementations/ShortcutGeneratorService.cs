@@ -9,7 +9,6 @@ namespace UrlShortener.Infrastructure.Services.Implementations
         private const string Alphabet =
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-        private readonly Random _random = new();
         private readonly IShortUrlRepository _repo;
 
         public ShortcutGeneratorService(IShortUrlRepository repo)
