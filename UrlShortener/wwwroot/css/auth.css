@@ -113,3 +113,8 @@ form {
         min-height: 300px;
     }
 }
+
+.auth-button-wrapper {
+    display: flex;
+    justify-content: center;git statu
+}

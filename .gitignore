@@ -28,3 +28,6 @@ secrets.json
 .env
 
 **/wwwroot/lib/
+
+.sonarqube/
+coverage.opencover.xml
